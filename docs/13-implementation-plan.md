@@ -6,6 +6,10 @@ Deliver and validate the smallest production-capable version of Stint that allow
 
 Product scope remains defined by `docs/04-mvp.md`. This plan defines delivery order and the current operating phase for a solo founder.
 
+## Current delivery direction — 2026-12-07
+
+The Founder discontinued the IBB grant workstream. Prioritize completing the existing product for controlled private investor demonstrations; defer public launch and external Cohort A market entry. This is a sequencing decision, not an expansion of approved product scope, a new demo environment or authorization for hosted changes, spending or live-data use. See `docs/14-founder-dashboard.md` and `docs/100-gruendungsbonus-plus-post-submission-control.md` for current governance. Historical beta/readiness descriptions below retain their original meaning; #237 operational readiness is recorded in `docs/53-m5.1-beta-readiness-closure.md`.
+
 ## Delivery rules
 
 ### Implementation phase (Slices 0–8)
@@ -26,7 +30,7 @@ M5 is operational and product-led. The default beta loop is:
 
 D-M5-23 replaces the blanket feature freeze with governed product development. New ideas move through discovery and are classified as **BUILD NOW**, **DESIGN / SPEC NOW**, **WAIT FOR BETA**, or **PARK / REJECT**. Only a bounded, explicitly Founder-approved work unit may enter implementation.
 
-Use heavier discovery/decision planning for schema/database, authorization/RLS, privacy, security, matching authority, employment/legal boundaries, or major architecture changes. Founder-built work before the safe funding boundary must be labelled **Founder-developed / pre-funding / excluded from grant reimbursement**.
+Use heavier discovery/decision planning for schema/database, authorization/RLS, privacy, security, matching authority, employment/legal boundaries, or major architecture changes. Current independently financed Founder-built work is **excluded from grant reimbursement**; preserve historical pre-funding classifications.
 
 M5 boundary/measurement: `docs/49-m5-beta-transition-and-measurement.md`.
 Outcome-contract proposal: `docs/50-m5-outcome-contract-proposal.md`.
