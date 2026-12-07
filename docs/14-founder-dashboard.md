@@ -18,32 +18,29 @@ Historical slice detail remains in the individual discovery/build-plan/closure d
 
 | Field | Current state |
 |---|---|
-| Active milestone | **M5 — Berlin private beta** |
+| Active milestone | **M5 — product completion and controlled private investor demonstrations; external beta deferred** |
 | Previous milestone | **M4 — Complete** (Slices 7–8 closed; PR #73 merged) |
 | Product boundary | Merged M4 remains the Cohort A baseline; governed product development is unfrozen under D-M5-23 |
-| Active work unit | **K6 COMPLETE / CLOSED. #237 OPERATIONAL READINESS COMPLETE / GO.** Klinnova Production/public-domain cutover is complete through K6-6 and `https://klinnova.com` is canonical Production. Founder operational GO for Cohort A readiness was recorded on 2026-10-01 and #237 is closed completed. The separate GründungsBONUS Plus project-start/funding boundary remains closed under `docs/100-gruendungsbonus-plus-post-submission-control.md`. |
-| PR | **As verified 16 November 2026:** PR #283 was merged into `main` at `c9db5679`; no PR remained open at that snapshot. New PRs require separate Founder review and manual merge; never auto-merge. |
-| Funding / admin | **GB9185/2026 — Nachforderung submitted by the Founder on 12 November 2026.** Revised uploads verified. Separate portal confirmation, IBB clarification and signed-original postal receipt remain pending. The project-start boundary remains closed. [Issue #282](https://github.com/Nejo12/klinnova/issues/282) |
-| Product/schema implementation | Product discovery/design is active. Implementation proceeds only through explicitly approved bounded BUILD NOW units, labelled Founder-developed / pre-funding / excluded from grant reimbursement while the funding boundary remains closed. |
-| Product clarity / onboarding | **#287 DESIGN / SPEC ONLY.** Founder approved the *design direction* on 16 November 2026 (eight proposed Figma screens and specification); no implementation slice is authorized. Original #255 approved Figma artifact was confirmed intact and its clipping corrected separately. See `docs/101-product-clarity-design-handoff.md`. |
+| Active work unit | **K6 COMPLETE / CLOSED. #237 OPERATIONAL READINESS COMPLETE / GO.** Klinnova Production/public-domain cutover is complete through K6-6 and `https://klinnova.com` is canonical Production. Founder operational GO for Cohort A readiness was recorded on 2026-10-01 and #237 is closed completed. The Founder has discontinued the grant workstream; product completion takes priority and external Cohort A market entry remains deferred. |
+| PR | **As verified 7 December 2026:** PR #292 is merged into `main` at `78c3d4914de429ca7a82e3cf3efbcbb737182c50`; no open PR was found at the pre-change snapshot. New PRs require Founder review and manual merge; never auto-merge. |
+| Funding / admin | **IBB withdrawal submitted by Founder on 7 December 2026; formal confirmation pending.** No further grant preparation. Self-financed product completion; potential private investment is not secured. [Issue #282](https://github.com/Nejo12/klinnova/issues/282) |
+| Product/schema implementation | Product discovery/design is active. Implementation proceeds only through explicitly approved bounded BUILD NOW units; independently financed work is excluded from grant reimbursement. |
+| Product clarity / onboarding | **#287 DESIGN / SPEC ONLY.** Founder approved the *design direction* on 16 November 2026 (eight proposed Figma screens and specification); Slice A (#289/PR #290) and Slice B (#291/PR #292) are merged; remaining slices require explicit authorization. Original #255 approved Figma artifact was confirmed intact and its clipping corrected separately. See `docs/101-product-clarity-design-handoff.md`. |
 | Preview | Persistent isolated Supabase Preview project remains available through Vercel-generated Preview deployment URLs. Custom `preview.klinnova.com` project-domain attachment is retired. See `docs/52-preview-environment-runbook.md` and `docs/56-k6-production-cutover-durable-closure.md`. |
-| Monitoring | **Preview Sentry complete through G1/G2**. **Production Sentry remains OFF/unwired by deliberate Founder decision for Cohort A.** Funding submission does not activate it. |
+| Monitoring | **Preview Sentry complete through G1/G2**. **Production Sentry remains OFF/unwired by deliberate Founder decision for Cohort A.** Withdrawal does not activate it. |
 | Production | **Canonical Production is `https://klinnova.com`.** `www.klinnova.com` permanently redirects to apex. `stint.company` permanently redirects to Klinnova and no longer serves the application directly. Production baseline after K6-4 merge: `0564a5e749b65f5589d1bd2dc32f926b848a5493`. |
-| Cohort A readiness | **OPERATIONAL GO RECORDED / #237 CLOSED.** Rehearsal acceptance criteria 1–13 are satisfied. This does **not** authorize external Cohort A market entry while the independent GründungsBONUS Plus safe-start boundary remains closed. |
+| Cohort A readiness | **OPERATIONAL GO RECORDED / #237 CLOSED.** Rehearsal acceptance criteria 1–13 are satisfied. This does **not** authorize external Cohort A market entry; the Founder has deferred public launch and external beta. |
 | Hosted destructive proof | Not authorized / not run |
 | Production Demo fixtures | **Closed — cleanup complete before 2026-09-02**; founder-provided cleanup evidence is recorded in `docs/53-m5.1-beta-readiness-closure.md` |
 | Legal readiness | Unit H is **CLOSED for current launch sequencing by Founder decision**. Current merged legal surfaces are accepted provisionally for this launch path; Founder will review/correct legal wording in the nearest future. No qualified legal-review, full legal-compliance, or GDPR-compliance claim is made. |
 
-## GründungsBONUS Plus post-submission gate
+## Funding closure and product-completion direction — 2026-12-07
 
-- Application **GB9185/2026**: electronic submission complete.
-- Signed original: dispatched by post. IBB confirmation of postal receipt is pending.
-- Nachforderung: Founder submitted on 12 November 2026. Revised uploads are visible and the open request disappeared. Track the separate confirmation and IBB follow-up in [Issue #282](https://github.com/Nejo12/klinnova/issues/282).
-- Correction notice: sent by email and post for the generated application display of `EUR 15.00`; controlling next-year grant drawdown is **EUR 15,000.00** and the EUR 30,000 / EUR 15,000 financing baseline is unchanged.
-- Sensitive submission artifacts, identity evidence, bank identifiers, tax identifiers and signatures remain outside Git.
-- Keep the grant-targeted project boundary closed until the legally relevant signed-original receipt / safe start boundary is evidenced or clarified by IBB.
-- Provider outreach remains separately Founder-gated; no quote outreach, order, contract, deposit, procurement, paid campaign, Cohort A external market entry or funded work is authorized by submission alone.
-- Current evidence-planning priority remains **C05 → C01 → C04 → C03 → C07**; `docs/95` is already outreach-ready and `docs/100` is the current administrative control record.
+- Founder reported submitting the IBB withdrawal; formal acknowledgment remains pending. Preserve it privately and track it in [Issue #282](https://github.com/Nejo12/klinnova/issues/282).
+- Historical application and funding assumptions are retained in `docs/100-gruendungsbonus-plus-post-submission-control.md`; no grant-targeted work, recruitment commitments or procurement is authorized.
+- Prioritize completing the actual product for controlled private investor demonstrations. No public launch, external Cohort A recruitment, paid acquisition or new spending is authorized. Preserve legal/privacy/security gates and use synthetic, authorized fixtures only for demonstrations until real-data use is separately approved.
+- Maintain low operating costs. Potential private investment is exploratory, not committed. Keep administrative records and sensitive evidence outside Git; resolve business-address and tax obligations separately.
+- Preserve the existing approved design → bounded issue → PR → Founder manual merge workflow. Review remaining product gaps against merged evidence before promoting new scope.
 
 ## K6 closure snapshot
 
@@ -93,7 +90,7 @@ D-M5-23 ends the blanket feature freeze. Every idea is now classified as:
 
 The unfreeze does not automatically promote chat/messaging, native apps, public reviews/ratings, identity-document verification, payments/payroll, subscriptions/billing, staffing-agency operations, broad scraping, sophisticated analytics, or PostHog/session replay. Existing anti-goals and accepted risk decisions remain in force until separately changed.
 
-The GründungsBONUS project-start boundary is independent and remains closed. Product work personally implemented before that boundary must be recorded as **Founder-developed / pre-funding / excluded from grant reimbursement**.
+The grant workstream is discontinued; independently financed product work must not be attributed to grant reimbursement. Historical classifications remain unchanged.
 
 ## M5.0 deliverables
 
@@ -140,14 +137,13 @@ This is a planning queue, **not automatic authorization**. Current execution sta
 
 1. #237 operational readiness rehearsal is complete and Founder operational GO is recorded.
 2. Preserve the existing Cohort A plans/playbooks and the `Operate manually / Fix now / Watch / Defer` weekly review discipline.
-3. Do not begin external Cohort A market entry until the independent funding/start boundary in `docs/100-gruendungsbonus-plus-post-submission-control.md` is separately cleared.
+3. Defer external Cohort A market entry until separately authorized by the Founder after product, legal, privacy and operational readiness review.
 
 ### Funding / administration
 
-1. Retain private evidence of postal dispatch and the sent correction email.
-2. Record the signed-original postal receipt, separate Nachforderung acknowledgement and any IBB clarification or decision when received.
-3. Record Steuernummer / W-IdNr / USt-IdNr privately when issued; update IBB only where required.
-4. Before any first funded expenditure, establish invoice → payment → cost-block → project-purpose evidence linkage.
+1. Preserve existing application evidence and retain the IBB withdrawal acknowledgment privately when received.
+2. Record formal withdrawal confirmation in `docs/100` and #282; do not pursue new grant submissions.
+3. Continue independent tax, registration and business-address verification; retain identifiers privately.
 
 ## Cohort A readiness gates
 
@@ -159,11 +155,11 @@ Before intentional external Cohort A traffic, after Founder resumption:
 - isolated Preview remains available through Vercel-generated Preview deployments;
 - technical/moderation/privacy support procedures are resumed and understood;
 - demo-fixture cleanup/re-authorization obligations are satisfied as required;
-- applicable GründungsBONUS project-start / procurement boundaries are clear before any grant-targeted Cohort A work;
+- separate Founder approval for external Cohort A activity, with applicable legal/privacy and operational gates resolved;
 - Cohort A operational readiness has been rehearsed and accepted under #237;
 - Founder operational GO is recorded.
 
-**Current verdict: K6 COMPLETE / OPERATIONAL READINESS GO / EXTERNAL COHORT A MARKET ENTRY STILL FUNDING-GATED.**
+**Current verdict: K6 COMPLETE / OPERATIONAL READINESS GO / PRODUCT COMPLETION FIRST / EXTERNAL COHORT A MARKET ENTRY DEFERRED.**
 
 This gate does not establish or claim full GDPR compliance.
 
@@ -190,7 +186,7 @@ Do not optimize M5 for larger test counts. The primary M5 numbers are participat
 | M2 Applications | Complete | Slice 3 |
 | M3 Employer flow | Implementation complete | Slices 4–6; Slice 6 hosted proof remains separately deferred |
 | M4 Trust and beta readiness | **Complete** | Slices 7–8; `docs/44`, `docs/48`; PR #73 |
-| M5 Berlin private beta | **Active** | `docs/49`–`docs/56`; K6 Production/public-domain cutover complete; #237 operational readiness GO recorded; external Cohort A market entry remains gated by `docs/100` |
+| M5 Berlin private beta | **Active** | `docs/49`–`docs/56`; K6 Production/public-domain cutover complete; #237 operational readiness GO recorded; external Cohort A market entry deferred by Founder |
 
 ## Decision discipline
 

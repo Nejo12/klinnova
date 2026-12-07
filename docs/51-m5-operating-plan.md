@@ -11,7 +11,11 @@ Related:
 - Founder dashboard: `docs/14-founder-dashboard.md`
 - Current M5.1 execution/readiness state: `docs/53-m5.1-beta-readiness-closure.md`
 
-### Current execution-state note — 2026-10-01
+### Current operating-direction note — 2026-12-07
+
+The Founder has discontinued the grant workstream (withdrawal submitted by Founder; final IBB acknowledgment pending). Product completion and controlled private investor demonstrations take priority. External Cohort A market entry and public launch are deferred until separately authorized. Preserve the existing M5 operating plan for later resumption; its historical funding-specific conditions are superseded by `docs/100-gruendungsbonus-plus-post-submission-control.md` and the current Founder dashboard. Existing #237 readiness evidence and safety/legal/privacy gates are unchanged.
+
+### Historical execution-state note — 2026-10-01
 
 #237 completed the isolated-Preview operational rehearsal and the Founder recorded **GO for Cohort A operational readiness**. Acceptance criteria 1–13 are satisfied and #237 is closed completed. Remaining rehearsal findings are Watch-only. This operational GO does **not** authorize external Cohort A market entry while the independent GründungsBONUS Plus safe project-start boundary remains closed under `docs/100-gruendungsbonus-plus-post-submission-control.md`. Production Sentry remains intentionally OFF/unwired by Founder decision. Preview synthetic fixtures and metrics are test-only and must never be counted as real M5/Cohort A evidence.
 
