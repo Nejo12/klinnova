@@ -1,14 +1,26 @@
 # GründungsBONUS Plus — Post-Submission Control & Evidence Readiness
 
-**Status:** Original application submitted and signed original dispatched. Founder submitted the Nachforderung digitally on 12 November 2026. Separate receipt and IBB response are pending.
+**Status: WITHDRAWAL SUBMITTED (Founder-reported, 2026-12-07); formal IBB confirmation pending. No grant approval, disbursement or reimbursement is established.**
 
 **Opened:** 2026-09-02
 
-**Last updated:** 2026-11-12
+**Last updated:** 2026-12-07
 
 **Application:** GB9185/2026 — Klinnova
 
 **Authority:** Founder-confirmed post-submission state. This record supersedes `docs/99-gruendungsbonus-plus-final-submission-readiness.md` only for current submission status. It does not alter the frozen financing baseline in `docs/92–95` and does not authorize provider outreach, procurement, contracts, payment, grant-targeted work, paid campaigns, Cohort A external market entry, Production Sentry activation, or hosted changes.
+
+## Current controlling decision — 2026-12-07
+
+The Founder decided to discontinue this grant application and reported submitting the withdrawal through the IBB portal on 7 December 2026. The final IBB acknowledgment has not been independently verified. The active application-preparation workstream is discontinued; no further Nachforderung, hiring plan, landlord evidence or funding-model revisions are to be pursued for this application. If IBB requests an action after withdrawal, review it privately before responding. Preserve the withdrawal confirmation and prior submitted materials privately; retain only sanitized status in Git. [Issue #282](https://github.com/Nejo12/klinnova/issues/282) tracks formal acknowledgment.
+
+Klinnova remains a separate ongoing business/product initiative. The Founder prioritizes self-financed product completion and controlled private investor demonstrations of the actual product, without public launch or external Cohort A market entry. Potential investment is not secured. Historical grant budgets, reimbursement assumptions, staffing scenarios and procurement plans are no longer active funding or spending plans. Do not incur or claim grant-targeted expenditure. Independently financed, explicitly approved product work may continue; this decision does not authorize spending, hiring, public launch, live data collection, provider contracts, legal changes, or hosted mutations. Preserve existing security, privacy, legal, deployment and Founder approval gates. Business-address and tax/registration obligations remain separate and unresolved where not verified; withdrawal does not deregister the business.
+
+**Remaining action:** retain and verify the formal IBB withdrawal acknowledgment privately; update this record and #282 when received. No further grant preparation is required. Product completion is now the priority; existing approved scope and manual merge rules remain in force.
+
+## Historical application record — as of 2026-11-12
+
+Sections 1–9 below are retained as historical submission and planning evidence. Their pending actions, proposed financing, and grant-start instructions do not define the current work queue. The 2026-12-07 decision above controls.
 
 ## 1. Submission state
 
