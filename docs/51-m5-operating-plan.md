@@ -13,7 +13,7 @@ Related:
 
 ### Current operating-direction note — 2026-12-07
 
-The Founder has discontinued the grant workstream (withdrawal submitted by Founder; final IBB acknowledgment pending). Product completion and controlled private investor demonstrations take priority. External Cohort A market entry and public launch are deferred until separately authorized. Preserve the existing M5 operating plan for later resumption; its historical funding-specific conditions are superseded by `docs/100-gruendungsbonus-plus-post-submission-control.md` and the current Founder dashboard. Existing #237 readiness evidence and safety/legal/privacy gates are unchanged.
+The Founder has discontinued the grant workstream (withdrawal submitted 7 December; IBB confirmed recording it in correspondence supplied 8 December 2026). Product completion and controlled private investor demonstrations take priority. External Cohort A market entry and public launch are deferred until separately authorized. Preserve the existing M5 operating plan for later resumption; its historical funding-specific conditions are superseded by `docs/100-gruendungsbonus-plus-post-submission-control.md` and the current Founder dashboard. Existing #237 readiness evidence and safety/legal/privacy gates are unchanged.
 
 ### Historical execution-state note — 2026-10-01
 
