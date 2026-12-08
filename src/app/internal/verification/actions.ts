@@ -12,7 +12,7 @@ import {
   INTERNAL_UNAVAILABLE,
   INTERNAL_VALIDATION,
 } from "@/lib/internal/verification/messages";
-import { requireActiveOperator } from "@/lib/internal/verification/operator-gate";
+import { requireInternalPermission } from "@/lib/internal/access";
 import {
   approveVerificationFormSchema,
   approveVerificationRpcResultSchema,
@@ -67,7 +67,7 @@ export async function approveVerificationAction(
   }
 
   const supabase = await createServerSupabaseClient();
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "review_verification");
   if (!gate.ok) {
     return { error: INTERNAL_UNAVAILABLE, message: null };
   }
@@ -120,7 +120,7 @@ export async function rejectVerificationAction(
   }
 
   const supabase = await createServerSupabaseClient();
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "review_verification");
   if (!gate.ok) {
     return { error: INTERNAL_UNAVAILABLE, message: null };
   }

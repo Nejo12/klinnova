@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { requireActiveOperator } from "@/lib/internal/verification/operator-gate";
+import { requireInternalPermission } from "@/lib/internal/access";
 import {
   employerProfileIdSchema,
   verificationReviewListSchema,
@@ -43,7 +43,7 @@ export async function loadVerificationReview(
   supabase: SupabaseClient<Database>,
   employerProfileId: string,
 ): Promise<LoadVerificationReviewResult> {
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "review_verification");
   if (!gate.ok) {
     return gate;
   }

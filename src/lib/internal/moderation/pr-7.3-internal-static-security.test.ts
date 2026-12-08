@@ -7,6 +7,7 @@ const root = process.cwd();
 
 /** All PR 7.3 internal employer/vacancy moderation UI files. */
 const INTERNAL_MODERATION_FILES = [
+  "src/lib/internal/access.ts",
   "src/lib/internal/moderation/schemas.ts",
   "src/lib/internal/moderation/messages.ts",
   "src/lib/internal/moderation/pagination.ts",
@@ -44,7 +45,7 @@ const APPROVED_RPC_NAMES = [
   "revoke_employer_verification",
   "moderate_vacancy",
   "restore_vacancy",
-  "is_current_user_verification_operator",
+  "get_current_admin_permissions",
 ];
 
 function readSource(relativePath: (typeof INTERNAL_MODERATION_FILES)[number]) {
@@ -73,12 +74,13 @@ describe("PR 7.3 internal employer/vacancy moderation static security proof", ()
     }
   });
 
-  it("never reads employer_suspension, vacancy_moderation, or admin_audit_events directly", () => {
+  it("never reads moderation, audit, or role tables directly", () => {
     for (const file of INTERNAL_MODERATION_FILES) {
       const source = readSource(file);
       expect(source, file).not.toMatch(/\.from\(["']employer_suspension["']\)/);
       expect(source, file).not.toMatch(/\.from\(["']vacancy_moderation["']\)/);
       expect(source, file).not.toMatch(/\.from\(["']admin_audit_events["']\)/);
+      expect(source, file).not.toMatch(/\.from\(["']admin_roles["']\)/);
     }
   });
 

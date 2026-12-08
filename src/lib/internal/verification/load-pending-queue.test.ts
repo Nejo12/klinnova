@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const requireActiveOperator = vi.hoisted(() => vi.fn());
+const requireInternalPermission = vi.hoisted(() => vi.fn());
 
-vi.mock("@/lib/internal/verification/operator-gate", () => ({
-  requireActiveOperator,
+vi.mock("@/lib/internal/access", () => ({
+  requireInternalPermission,
 }));
 
 import { loadPendingVerificationQueue } from "@/lib/internal/verification/load-pending-queue";
@@ -28,11 +28,11 @@ const pendingRow = {
 
 describe("loadPendingVerificationQueue", () => {
   beforeEach(() => {
-    requireActiveOperator.mockReset();
+    requireInternalPermission.mockReset();
   });
 
   it("propagates gate denial without calling the RPC", async () => {
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: false,
       reason: "not_operator",
     });
@@ -47,7 +47,7 @@ describe("loadPendingVerificationQueue", () => {
       data: null,
       error: { message: "boom" },
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -60,7 +60,7 @@ describe("loadPendingVerificationQueue", () => {
 
   it("maps a malformed RPC payload to failed", async () => {
     const client = makeGatedClient({ data: { not: "an array" }, error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -73,7 +73,7 @@ describe("loadPendingVerificationQueue", () => {
 
   it("returns camelCase rows for an active operator, preserving RPC order", async () => {
     const client = makeGatedClient({ data: [pendingRow], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -103,7 +103,7 @@ describe("loadPendingVerificationQueue", () => {
 
   it("returns an empty list without inferring anything about operator status", async () => {
     const client = makeGatedClient({ data: [], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -116,7 +116,7 @@ describe("loadPendingVerificationQueue", () => {
 
   it("never returns reviewer identity, email, or private-address fields", async () => {
     const client = makeGatedClient({ data: [pendingRow], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",

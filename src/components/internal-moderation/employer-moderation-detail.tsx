@@ -27,6 +27,7 @@ function verificationLabel(
 
 type EmployerModerationDetailProps = {
   employer: EmployerModerationDetailData;
+  canWriteModeration: boolean;
   vacancies: OperatorVacancyRow[];
   vacancyPage: number;
   vacancyLimit: number;
@@ -34,6 +35,7 @@ type EmployerModerationDetailProps = {
 
 export function EmployerModerationDetail({
   employer,
+  canWriteModeration,
   vacancies,
   vacancyPage,
   vacancyLimit,
@@ -103,13 +105,15 @@ export function EmployerModerationDetail({
             </span>
           </p>
         )}
-        <EmployerSuspensionActions
-          employerProfileId={employer.employerProfileId}
-          suspended={employer.suspended}
-        />
+        {canWriteModeration ? (
+          <EmployerSuspensionActions
+            employerProfileId={employer.employerProfileId}
+            suspended={employer.suspended}
+          />
+        ) : null}
       </section>
 
-      {employer.verificationState === "verified" ? (
+      {canWriteModeration && employer.verificationState === "verified" ? (
         <section
           className={styles.panel}
           aria-labelledby="employer-verification"
