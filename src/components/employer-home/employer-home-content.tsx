@@ -124,6 +124,7 @@ export function EmployerHomeContent({
   drafts,
 }: Props) {
   const { locale, t } = useLocale();
+  const isPending = verificationState === "pending";
   return (
     <>
       <header className={styles.hero}>
@@ -174,21 +175,29 @@ export function EmployerHomeContent({
               id="employer-verification-heading"
               className={styles.cardHeading}
             >
-              {locale === "de"
-                ? "Verifizierung erforderlich"
-                : "Verification needed"}
+              {isPending
+                ? t("employer.home.verificationPending")
+                : locale === "de"
+                  ? "Verifizierung erforderlich"
+                  : "Verification needed"}
             </h2>
             <p className={styles.cardCopy}>
-              {locale === "de"
-                ? "Schließen Sie die Verifizierung ab, bevor Sie Stellen veröffentlichen."
-                : "Your employer profile is complete. Verification is required before a vacancy can be published."}
+              {isPending
+                ? t("employer.home.verificationPendingBody")
+                : locale === "de"
+                  ? "Schließen Sie die Verifizierung ab, bevor Sie Stellen veröffentlichen."
+                  : "Your employer profile is complete. Verification is required before a vacancy can be published."}
             </p>
           </div>
           <Link
             className={styles.secondaryButton}
             href="/employer/verification"
           >
-            {t("employer.nav.verification")}
+            {t(
+              isPending
+                ? "employer.home.reviewVerification"
+                : "employer.nav.verification",
+            )}
           </Link>
         </section>
       ) : null}

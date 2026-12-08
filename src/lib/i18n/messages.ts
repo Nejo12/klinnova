@@ -591,6 +591,13 @@ const englishMessages = {
   "page.employerRegister.heading": "Create an employer account",
   "page.employerRegister.lead":
     "Register to set up your employer profile. You can also use an existing Klinnova account — candidate and employer capabilities can coexist.",
+  "page.employerRegister.guideHeading": "What happens next",
+  "page.employerRegister.guideProfile":
+    "After creating your account and confirming your email, choose a private employer profile if you’re hiring as an individual or household, or an organisation profile if you’re hiring for a business, nonprofit or other organisation. Then complete your employer details.",
+  "page.employerRegister.guideVerification":
+    "Request verification once your profile is complete. Klinnova reviews your request manually using the requirements for your employer type.",
+  "page.employerRegister.guidePublication":
+    "If you have permission to create a vacancy, you can save it as a private draft. You can publish only once your employer profile is verified and the vacancy meets the publication requirements.",
   "page.forgot.heading": "Reset your password",
   "page.forgot.lead":
     "Enter your account email and we'll send you a link to set a new password.",
@@ -676,6 +683,9 @@ const englishMessages = {
   "employer.home.createVacancy": "Create draft",
   "employer.home.viewVacancies": "All vacancies",
   "employer.home.viewApplications": "Review applications",
+  "employer.home.verificationPending": "Verification under review",
+  "employer.home.verificationPendingBody":
+    "We received your verification request. You can publish a vacancy once your employer profile is verified and the vacancy meets the publication requirements.",
   "employer.home.reviewVerification": "Review verification status",
   "employer.home.manageProfile": "Manage employer profile",
   "employer.loading.home": "Loading employer home",
@@ -1425,6 +1435,13 @@ const germanMessages: Partial<Record<MessageKey, string>> = {
   "page.employerRegister.heading": "Arbeitgeberkonto erstellen",
   "page.employerRegister.lead":
     "Registriere dich, um dein Arbeitgeberprofil einzurichten. Du kannst auch ein bestehendes Klinnova-Konto verwenden — Bewerbenden- und Arbeitgeberfunktionen können nebeneinander bestehen.",
+  "page.employerRegister.guideHeading": "So geht es weiter",
+  "page.employerRegister.guideProfile":
+    "Erstelle dein Konto und bestätige deine E-Mail-Adresse. Wähle dann ein privates Arbeitgeberprofil, wenn du als Einzelperson oder für einen Haushalt einstellst. Wenn du für ein Unternehmen, einen Verein oder eine andere Organisation einstellst, wähle ein Organisationsprofil. Ergänze danach deine Arbeitgeberangaben.",
+  "page.employerRegister.guideVerification":
+    "Beantrage die Verifizierung, sobald dein Profil vollständig ist. Klinnova prüft deinen Antrag manuell nach den Anforderungen für deinen Profiltyp.",
+  "page.employerRegister.guidePublication":
+    "Wenn du eine Stelle anlegen darfst, kannst du sie als privaten Entwurf speichern. Du kannst sie erst veröffentlichen, wenn dein Arbeitgeberprofil verifiziert ist und die Stelle die Veröffentlichungsvoraussetzungen erfüllt.",
   "page.forgot.heading": "Passwort zurücksetzen",
   "page.forgot.lead":
     "Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Link, mit dem du ein neues Passwort festlegen kannst.",
@@ -1516,6 +1533,9 @@ const germanMessages: Partial<Record<MessageKey, string>> = {
   "employer.home.createVacancy": "Stelle erstellen",
   "employer.home.viewVacancies": "Alle Stellen ansehen",
   "employer.home.viewApplications": "Bewerbungen ansehen",
+  "employer.home.verificationPending": "Verifizierung in Prüfung",
+  "employer.home.verificationPendingBody":
+    "Ihr Verifizierungsantrag ist eingegangen. Sie können eine Stelle veröffentlichen, sobald Ihr Arbeitgeberprofil verifiziert ist und die Stelle die Veröffentlichungsvoraussetzungen erfüllt.",
   "employer.home.reviewVerification": "Verifizierungsstatus prüfen",
   "employer.home.manageProfile": "Arbeitgeberprofil verwalten",
   "employer.loading.home": "Arbeitgeber-Startseite wird geladen",

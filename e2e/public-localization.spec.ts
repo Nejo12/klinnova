@@ -130,3 +130,77 @@ test("German homepage keeps nav, FAQ and actions inside a 390px viewport", async
   }));
   expect(widths.scrollWidth).toBeLessThanOrEqual(widths.clientWidth + 1);
 });
+
+for (const {
+  locale,
+  width,
+  heading,
+  guideHeading,
+  displayName,
+  submit,
+  signIn,
+} of [
+  {
+    locale: "en",
+    width: 1280,
+    heading: "Create an employer account",
+    guideHeading: "What happens next",
+    displayName: "Display name",
+    submit: "Create account",
+    signIn: "Sign in",
+  },
+  {
+    locale: "de",
+    width: 390,
+    heading: "Arbeitgeberkonto erstellen",
+    guideHeading: "So geht es weiter",
+    displayName: "Anzeigename",
+    submit: "Konto erstellen",
+    signIn: "Anmelden",
+  },
+]) {
+  test(`employer registration fits ${width}px in ${locale} and supports keyboard navigation`, async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      (language) => window.localStorage.setItem("klinnova-locale", language),
+      locale,
+    );
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/employer/register");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(
+      page.getByRole("heading", { name: heading, level: 1 }),
+    ).toBeVisible();
+    const guide = page.getByRole("region", { name: guideHeading });
+    await expect(guide.getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(guide.getByRole("listitem")).toHaveCount(3);
+    expect(
+      await page
+        .locator("html")
+        .evaluate((root) => root.scrollWidth - root.clientWidth),
+    ).toBe(0);
+
+    const field = page.getByRole("textbox", { name: displayName });
+    const submitButton = page.getByRole("button", { name: submit });
+    expect((await field.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    expect((await submitButton.boundingBox())?.height).toBeGreaterThanOrEqual(
+      44,
+    );
+
+    await page.getByRole("link", { name: "Klinnova", exact: true }).focus();
+    await page.keyboard.press("Tab");
+    await expect(field).toBeFocused();
+    await expect(field).toHaveCSS("outline-style", "solid");
+    await expect(field).not.toHaveCSS("outline-width", "0px");
+
+    const signInLink = page.getByRole("link", { name: signIn });
+    await submitButton.focus();
+    await page.keyboard.press("Tab");
+    await expect(signInLink).toBeFocused();
+    await expect(signInLink).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/login\?next=%2Femployer%2Fonboarding$/);
+  });
+}
