@@ -13,6 +13,11 @@ export const metadata = {
 };
 
 const EMPLOYER_NEXT = "/employer/onboarding";
+const EMPLOYER_GUIDE_STEPS = [
+  "page.employerRegister.guideProfile",
+  "page.employerRegister.guideVerification",
+  "page.employerRegister.guidePublication",
+] as const;
 
 export default async function EmployerRegisterPage() {
   const supabase = await createServerSupabaseClient();
@@ -34,6 +39,24 @@ export default async function EmployerRegisterPage() {
       <p className={styles.lead}>
         <LocalizedText message="page.employerRegister.lead" />
       </p>
+      <section
+        className={styles.guide}
+        aria-labelledby="employer-register-guide-heading"
+      >
+        <h2
+          className={styles.guideHeading}
+          id="employer-register-guide-heading"
+        >
+          <LocalizedText message="page.employerRegister.guideHeading" />
+        </h2>
+        <ol className={styles.guideList}>
+          {EMPLOYER_GUIDE_STEPS.map((message) => (
+            <li key={message}>
+              <LocalizedText message={message} />
+            </li>
+          ))}
+        </ol>
+      </section>
       <RegisterForm nextPath={EMPLOYER_NEXT} />
       <p className={styles.footer}>
         <LocalizedText message="page.register.already" />{" "}

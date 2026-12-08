@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { LocaleProvider } from "@/components/i18n/locale-provider";
 import type { EmployerDraftListItem } from "@/lib/employer/vacancies/load-employer-drafts";
 
 const loadEmployerProfile = vi.hoisted(() => vi.fn());
@@ -138,46 +139,112 @@ describe("EmployerHomePage attention slot", () => {
     loadEmployerDrafts.mockResolvedValue({ ok: true, drafts: [] });
   });
 
-  it("shows the unseen-applications card when there are unopened applications, and not the verification notice", async () => {
-    loadEmployerProfile.mockResolvedValue({
-      ok: true,
-      data: unverifiedProfile,
-      userId: "emp-1",
-    });
-    loadUnseenApplicationsCount.mockResolvedValue(3);
-
-    render(await EmployerHomePage());
-
-    expect(
-      screen.getByText("3 new applications are waiting to be opened."),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Review applications" }),
-    ).toHaveAttribute("href", "/employer/applications");
-    expect(document.body.textContent ?? "").not.toMatch(
-      /Verification is required before a vacancy can be published/,
-    );
+  afterEach(() => {
+    delete document.documentElement.dataset.locale;
   });
 
-  it("shows the verification notice when unverified and there are zero unseen applications", async () => {
-    loadEmployerProfile.mockResolvedValue({
-      ok: true,
-      data: unverifiedProfile,
-      userId: "emp-1",
-    });
-    loadUnseenApplicationsCount.mockResolvedValue(0);
+  it.each(["unverified", "pending"])(
+    "prioritizes unopened applications for %s employers",
+    async (verificationState) => {
+      loadEmployerProfile.mockResolvedValue({
+        ok: true,
+        data: { ...completedProfile, verificationState },
+        userId: "emp-1",
+      });
+      loadUnseenApplicationsCount.mockResolvedValue(3);
 
-    render(await EmployerHomePage());
+      render(await EmployerHomePage());
 
-    expect(
-      screen.getByText(
-        "Your employer profile is complete. Verification is required before a vacancy can be published.",
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(/applications you have not opened/),
-    ).not.toBeInTheDocument();
-  });
+      expect(
+        screen.getByText("3 new applications are waiting to be opened."),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Review applications" }),
+      ).toHaveAttribute("href", "/employer/applications");
+      expect(document.body.textContent ?? "").not.toMatch(
+        /Verification is required before a vacancy can be published|Verification under review/,
+      );
+    },
+  );
+
+  it.each(["unverified", "rejected", "revoked"])(
+    "keeps the existing verification notice for %s employers with zero unseen applications",
+    async (verificationState) => {
+      loadEmployerProfile.mockResolvedValue({
+        ok: true,
+        data: { ...completedProfile, verificationState },
+        userId: "emp-1",
+      });
+      loadUnseenApplicationsCount.mockResolvedValue(0);
+
+      render(await EmployerHomePage());
+
+      expect(
+        screen.getByText(
+          "Your employer profile is complete. Verification is required before a vacancy can be published.",
+        ),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText(/applications you have not opened/),
+      ).not.toBeInTheDocument();
+    },
+  );
+
+  it.each([
+    {
+      locale: "en",
+      heading: "Verification under review",
+      body: /received your verification request.*verified.*publication requirements/i,
+      review: "Review verification status",
+      create: "Create draft",
+      edit: "Continue draft",
+      label: "Private draft",
+    },
+    {
+      locale: "de",
+      heading: "Verifizierung in Prüfung",
+      body: /verifizierungsantrag ist eingegangen.*verifiziert.*veröffentlichungsvoraussetzungen/i,
+      review: "Verifizierungsstatus prüfen",
+      create: "Stelle erstellen",
+      edit: "Entwurf fortsetzen",
+      label: "Privater Entwurf",
+    },
+  ])(
+    "explains pending review and keeps the existing private draft actions in $locale",
+    async ({ locale, heading, body, review, create, edit, label }) => {
+      document.documentElement.dataset.locale = locale;
+      loadEmployerProfile.mockResolvedValue({
+        ok: true,
+        data: { ...completedProfile, verificationState: "pending" },
+        userId: "emp-1",
+      });
+      loadEmployerDrafts.mockResolvedValue({
+        ok: true,
+        drafts: [draft({ id: "draft-1" })],
+      });
+
+      render(<LocaleProvider>{await EmployerHomePage()}</LocaleProvider>);
+
+      const notice = within(screen.getByRole("region", { name: heading }));
+      expect(
+        notice.getByRole("heading", { name: heading, level: 2 }),
+      ).toBeVisible();
+      expect(notice.getByText(body)).toBeVisible();
+      expect(notice.getByRole("link", { name: review })).toHaveAttribute(
+        "href",
+        "/employer/verification",
+      );
+      expect(screen.getByRole("link", { name: create })).toHaveAttribute(
+        "href",
+        "/employer/vacancies/new",
+      );
+      expect(screen.getByRole("link", { name: edit })).toHaveAttribute(
+        "href",
+        "/employer/vacancies/draft-1/edit",
+      );
+      expect(screen.getByText(label, { exact: true })).toBeVisible();
+    },
+  );
 
   it("shows neither card when verified and there are zero unseen applications", async () => {
     loadEmployerProfile.mockResolvedValue({
@@ -196,7 +263,7 @@ describe("EmployerHomePage attention slot", () => {
       screen.queryByText(/new applications? (is|are) waiting/),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByText(/Verification is required/),
+      screen.queryByText(/Verification is required|Verification under review/),
     ).not.toBeInTheDocument();
     expect(document.body.textContent ?? "").not.toMatch(
       /all caught up|you're all set|nothing to do/i,
