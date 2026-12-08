@@ -1,10 +1,10 @@
 # GründungsBONUS Plus — Post-Submission Control & Evidence Readiness
 
-**Status: WITHDRAWAL SUBMITTED (Founder-reported, 2026-12-07); formal IBB confirmation pending. No grant approval, disbursement or reimbursement is established.**
+**Status: WITHDRAWAL CONFIRMED — IBB recorded the withdrawal (Founder-supplied correspondence reviewed 2026-12-08). Grant workstream closed; no grant approval, disbursement or reimbursement is established.**
 
 **Opened:** 2026-09-02
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-08
 
 **Application:** GB9185/2026 — Klinnova
 
@@ -12,11 +12,11 @@
 
 ## Current controlling decision — 2026-12-07
 
-The Founder decided to discontinue this grant application and reported submitting the withdrawal through the IBB portal on 7 December 2026. The final IBB acknowledgment has not been independently verified. The active application-preparation workstream is discontinued; no further Nachforderung, hiring plan, landlord evidence or funding-model revisions are to be pursued for this application. If IBB requests an action after withdrawal, review it privately before responding. Preserve the withdrawal confirmation and prior submitted materials privately; retain only sanitized status in Git. [Issue #282](https://github.com/Nejo12/klinnova/issues/282) tracks formal acknowledgment.
+The Founder decided to discontinue this grant application and reported submitting the withdrawal through the IBB portal on 7 December 2026. IBB acknowledged receipt on 7 December, and in the subsequent written confirmation supplied by the Founder on 8 December 2026, confirmed that it had recorded the withdrawal. This is sufficient to close the internal grant workstream; portal status has not been independently inspected. The active application-preparation workstream is discontinued; no further Nachforderung, hiring plan, landlord evidence or funding-model revisions are to be pursued for this application. If IBB requests an action after withdrawal, review it privately before responding. Preserve the withdrawal confirmation and prior submitted materials privately; retain only sanitized status in Git. [Issue #282](https://github.com/Nejo12/klinnova/issues/282) records the closure.
 
 Klinnova remains a separate ongoing business/product initiative. The Founder prioritizes self-financed product completion and controlled private investor demonstrations of the actual product, without public launch or external Cohort A market entry. Potential investment is not secured. Historical grant budgets, reimbursement assumptions, staffing scenarios and procurement plans are no longer active funding or spending plans. Do not incur or claim grant-targeted expenditure. Independently financed, explicitly approved product work may continue; this decision does not authorize spending, hiring, public launch, live data collection, provider contracts, legal changes, or hosted mutations. Preserve existing security, privacy, legal, deployment and Founder approval gates. Business-address and tax/registration obligations remain separate and unresolved where not verified; withdrawal does not deregister the business.
 
-**Remaining action:** retain and verify the formal IBB withdrawal acknowledgment privately; update this record and #282 when received. No further grant preparation is required. Product completion is now the priority; existing approved scope and manual merge rules remain in force.
+**Closure:** retain the IBB correspondence and previous application materials privately. No further grant preparation or follow-up is required based on the received confirmation. Product completion is now the priority; existing approved scope and manual merge rules remain in force.
 
 ## Historical application record — as of 2026-11-12
 
