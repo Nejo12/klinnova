@@ -23,7 +23,7 @@ Historical slice detail remains in the individual discovery/build-plan/closure d
 | Product boundary | Merged M4 remains the Cohort A baseline; governed product development is unfrozen under D-M5-23 |
 | Active work unit | **K6 COMPLETE / CLOSED. #237 OPERATIONAL READINESS COMPLETE / GO.** Klinnova Production/public-domain cutover is complete through K6-6 and `https://klinnova.com` is canonical Production. Founder operational GO for Cohort A readiness was recorded on 2026-10-01 and #237 is closed completed. The Founder has discontinued the grant workstream; product completion takes priority and external Cohort A market entry remains deferred. |
 | PR | **As verified 7 December 2026:** PR #292 is merged into `main` at `78c3d4914de429ca7a82e3cf3efbcbb737182c50`; no open PR was found at the pre-change snapshot. New PRs require Founder review and manual merge; never auto-merge. |
-| Funding / admin | **IBB withdrawal submitted by Founder on 7 December 2026; formal confirmation pending.** No further grant preparation. Self-financed product completion; potential private investment is not secured. [Issue #282](https://github.com/Nejo12/klinnova/issues/282) |
+| Funding / admin | **IBB withdrawal confirmed; written confirmation supplied by Founder on 8 December 2026. Funding workstream closed.** No further grant preparation. Self-financed product completion; potential private investment is not secured. [Issue #282](https://github.com/Nejo12/klinnova/issues/282) |
 | Product/schema implementation | Product discovery/design is active. Implementation proceeds only through explicitly approved bounded BUILD NOW units; independently financed work is excluded from grant reimbursement. |
 | Product clarity / onboarding | **#287 DESIGN / SPEC ONLY.** Founder approved the *design direction* on 16 November 2026 (eight proposed Figma screens and specification); Slice A (#289/PR #290) and Slice B (#291/PR #292) are merged; remaining slices require explicit authorization. Original #255 approved Figma artifact was confirmed intact and its clipping corrected separately. See `docs/101-product-clarity-design-handoff.md`. |
 | Preview | Persistent isolated Supabase Preview project remains available through Vercel-generated Preview deployment URLs. Custom `preview.klinnova.com` project-domain attachment is retired. See `docs/52-preview-environment-runbook.md` and `docs/56-k6-production-cutover-durable-closure.md`. |
@@ -36,7 +36,7 @@ Historical slice detail remains in the individual discovery/build-plan/closure d
 
 ## Funding closure and product-completion direction — 2026-12-07
 
-- Founder reported submitting the IBB withdrawal; formal acknowledgment remains pending. Preserve it privately and track it in [Issue #282](https://github.com/Nejo12/klinnova/issues/282).
+- Founder submitted the IBB withdrawal on 7 December; IBB subsequently confirmed it had recorded the withdrawal in correspondence supplied on 8 December. Preserve the correspondence privately; closure is recorded in [Issue #282](https://github.com/Nejo12/klinnova/issues/282).
 - Historical application and funding assumptions are retained in `docs/100-gruendungsbonus-plus-post-submission-control.md`; no grant-targeted work, recruitment commitments or procurement is authorized.
 - Prioritize completing the actual product for controlled private investor demonstrations. No public launch, external Cohort A recruitment, paid acquisition or new spending is authorized. Preserve legal/privacy/security gates and use synthetic, authorized fixtures only for demonstrations until real-data use is separately approved.
 - Maintain low operating costs. Potential private investment is exploratory, not committed. Keep administrative records and sensitive evidence outside Git; resolve business-address and tax obligations separately.
@@ -141,8 +141,8 @@ This is a planning queue, **not automatic authorization**. Current execution sta
 
 ### Funding / administration
 
-1. Preserve existing application evidence and retain the IBB withdrawal acknowledgment privately when received.
-2. Record formal withdrawal confirmation in `docs/100` and #282; do not pursue new grant submissions.
+1. Preserve existing application evidence and the IBB withdrawal confirmation privately.
+2. Grant workstream closed; confirmation recorded in `docs/100` and #282. Do not pursue new grant submissions.
 3. Continue independent tax, registration and business-address verification; retain identifiers privately.
 
 ## Cohort A readiness gates
