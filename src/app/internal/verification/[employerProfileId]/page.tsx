@@ -35,7 +35,9 @@ export default async function InternalVerificationDetailPage({
     if (loaded.reason === "unauthenticated") {
       redirect(`/login?next=/internal/verification/${employerProfileId}`);
     }
-    return <InternalUnavailable />;
+    return (
+      <InternalUnavailable canReturnToQueue={loaded.reason === "unavailable"} />
+    );
   }
 
   const { review } = loaded;

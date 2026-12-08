@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const requireActiveOperator = vi.hoisted(() => vi.fn());
+const requireInternalPermission = vi.hoisted(() => vi.fn());
 
-vi.mock("@/lib/internal/verification/operator-gate", () => ({
-  requireActiveOperator,
+vi.mock("@/lib/internal/access", () => ({
+  requireInternalPermission,
 }));
 
 import { loadVerificationReview } from "@/lib/internal/verification/load-verification-review";
@@ -33,11 +33,11 @@ const reviewRow = {
 
 describe("loadVerificationReview", () => {
   beforeEach(() => {
-    requireActiveOperator.mockReset();
+    requireInternalPermission.mockReset();
   });
 
   it("propagates gate denial without querying the RPC", async () => {
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: false,
       reason: "unauthenticated",
     });
@@ -49,7 +49,7 @@ describe("loadVerificationReview", () => {
 
   it("treats a malformed id as unavailable before calling the RPC", async () => {
     const client = makeGatedClient({ data: [reviewRow], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -63,7 +63,7 @@ describe("loadVerificationReview", () => {
 
   it("treats a nonexistent employer (empty RPC result) as unavailable", async () => {
     const client = makeGatedClient({ data: [], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -79,7 +79,7 @@ describe("loadVerificationReview", () => {
       data: null,
       error: { message: "boom" },
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -92,7 +92,7 @@ describe("loadVerificationReview", () => {
 
   it("returns camelCase detail for an eligible pending row", async () => {
     const client = makeGatedClient({ data: [reviewRow], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -125,7 +125,7 @@ describe("loadVerificationReview", () => {
 
   it("never returns reviewer identity, email, or exact-address fields", async () => {
     const client = makeGatedClient({ data: [reviewRow], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",

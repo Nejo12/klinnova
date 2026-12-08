@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const rpc = vi.hoisted(() => vi.fn());
-const requireActiveOperator = vi.hoisted(() => vi.fn());
+const requireInternalPermission = vi.hoisted(() => vi.fn());
 const revalidatePath = vi.hoisted(() => vi.fn());
 
 vi.mock("next/cache", () => ({ revalidatePath }));
@@ -10,8 +10,8 @@ vi.mock("@/lib/supabase/server", () => ({
   createServerSupabaseClient: vi.fn(async () => ({ rpc })),
 }));
 
-vi.mock("@/lib/internal/verification/operator-gate", () => ({
-  requireActiveOperator,
+vi.mock("@/lib/internal/access", () => ({
+  requireInternalPermission,
 }));
 
 import {
@@ -32,9 +32,9 @@ function form(data: Record<string, string>): FormData {
 
 function resetAll() {
   rpc.mockReset();
-  requireActiveOperator.mockReset();
+  requireInternalPermission.mockReset();
   revalidatePath.mockClear();
-  requireActiveOperator.mockResolvedValue({
+  requireInternalPermission.mockResolvedValue({
     ok: true,
     supabase: { rpc },
     userId: "op-1",
@@ -56,7 +56,7 @@ describe("moderateVacancyAction", () => {
     );
 
     expect(state.error).toBeTruthy();
-    expect(requireActiveOperator).not.toHaveBeenCalled();
+    expect(requireInternalPermission).not.toHaveBeenCalled();
     expect(rpc).not.toHaveBeenCalled();
   });
 
@@ -102,6 +102,10 @@ describe("moderateVacancyAction", () => {
     );
 
     expect(state.error).toBeNull();
+    expect(requireInternalPermission).toHaveBeenCalledWith(
+      expect.anything(),
+      "write_moderation",
+    );
     expect(rpc).toHaveBeenCalledWith("moderate_vacancy", {
       p_vacancy_id: vacancyId,
       p_reason: "Misleading listing",
@@ -115,7 +119,7 @@ describe("moderateVacancyAction", () => {
   });
 
   it("denies a non-operator without exposing why", async () => {
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: false,
       reason: "not_operator",
     });
@@ -160,6 +164,10 @@ describe("restoreVacancyAction", () => {
     );
 
     expect(state.error).toBeNull();
+    expect(requireInternalPermission).toHaveBeenCalledWith(
+      expect.anything(),
+      "write_moderation",
+    );
     expect(rpc).toHaveBeenCalledWith("restore_vacancy", {
       p_vacancy_id: vacancyId,
     });

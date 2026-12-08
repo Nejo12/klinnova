@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { requireActiveOperator } from "@/lib/internal/verification/operator-gate";
+import { requireInternalPermission } from "@/lib/internal/access";
 import { pendingVerificationListSchema } from "@/lib/internal/verification/schemas";
 import type { Database } from "@/types/database";
 
@@ -30,7 +30,7 @@ export type LoadPendingQueueResult =
 export async function loadPendingVerificationQueue(
   supabase: SupabaseClient<Database>,
 ): Promise<LoadPendingQueueResult> {
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "review_verification");
   if (!gate.ok) {
     return gate;
   }

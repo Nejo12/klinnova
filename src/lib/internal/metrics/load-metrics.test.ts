@@ -38,7 +38,11 @@ function makeClient(options?: {
 }) {
   const rpc = vi
     .fn()
-    .mockResolvedValueOnce({ data: options?.gate ?? true, error: null })
+    .mockResolvedValueOnce({
+      data:
+        options?.gate === false ? ["review_verification"] : ["read_metrics"],
+      error: null,
+    })
     .mockResolvedValueOnce({
       data: options?.metricsData ?? metrics,
       error: options?.metricsError ?? null,
@@ -68,7 +72,7 @@ describe("loadM5FounderMetrics", () => {
     });
     expect(client.rpc).toHaveBeenNthCalledWith(
       1,
-      "is_current_user_verification_operator",
+      "get_current_admin_permissions",
     );
     expect(client.rpc).toHaveBeenNthCalledWith(2, "get_m5_founder_metrics");
   });

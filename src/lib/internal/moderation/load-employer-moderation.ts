@@ -7,7 +7,7 @@ import {
   employerProfileIdSchema,
   operatorVacancyListSchema,
 } from "@/lib/internal/moderation/schemas";
-import { requireActiveOperator } from "@/lib/internal/verification/operator-gate";
+import { requireInternalPermission } from "@/lib/internal/access";
 import type { Database } from "@/types/database";
 
 export type EmployerAuditEvent = {
@@ -50,6 +50,7 @@ export type OperatorVacancyRow = {
 export type LoadEmployerModerationResult =
   | {
       ok: true;
+      canWriteModeration: boolean;
       employer: EmployerModerationDetail;
       vacancies: OperatorVacancyRow[];
     }
@@ -70,7 +71,7 @@ export async function loadEmployerModeration(
   employerProfileId: string,
   vacancyPage: { limit: number; offset: number },
 ): Promise<LoadEmployerModerationResult> {
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "read_moderation");
   if (!gate.ok) {
     return gate;
   }
@@ -123,6 +124,7 @@ export async function loadEmployerModeration(
 
   return {
     ok: true,
+    canWriteModeration: gate.permissions.includes("write_moderation"),
     employer: {
       employerProfileId: row.employer_profile_id,
       employerType: row.employer_type,

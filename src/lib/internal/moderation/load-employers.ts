@@ -3,7 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { operatorEmployerListSchema } from "@/lib/internal/moderation/schemas";
-import { requireActiveOperator } from "@/lib/internal/verification/operator-gate";
+import { requireInternalPermission } from "@/lib/internal/access";
 import type { Database } from "@/types/database";
 
 export type OperatorEmployerRow = {
@@ -33,7 +33,7 @@ export async function loadOperatorEmployers(
   supabase: SupabaseClient<Database>,
   page: { limit: number; offset: number },
 ): Promise<LoadOperatorEmployersResult> {
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "read_moderation");
   if (!gate.ok) {
     return gate;
   }

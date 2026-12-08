@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { registerAndConfirm } from "./helpers/auth";
+import { withLocalPostgres } from "./helpers/local-application-proof";
 import {
   getLocalUserIdByEmail,
   provisionLocalVerificationOperator,
@@ -76,5 +77,87 @@ test.describe("M5 Founder metrics authorization", () => {
     await expect(page.locator("form")).toHaveCount(0);
     await expect(page.getByRole("button")).toHaveCount(0);
     await expect(page.locator("input, textarea, select")).toHaveCount(0);
+  });
+
+  test("explicit roles scope navigation and override an active legacy grant", async ({
+    page,
+  }) => {
+    expect(supabaseUrl).toMatch(/127\.0\.0\.1|localhost/);
+    const stamp = Date.now();
+    const email = `internal.scoped.${stamp}@example.test`;
+    await registerAndConfirm(page, {
+      email,
+      password: `TestPass-${stamp}!`,
+      displayName: `Scoped Operator ${stamp}`,
+    });
+
+    const userId = await getLocalUserIdByEmail(email);
+    await provisionLocalVerificationOperator(userId);
+    await withLocalPostgres((client) =>
+      client.query(
+        `insert into public.employer_profiles (
+           id, employer_type, display_name, berlin_locality, lawful_hiring_declared,
+           lawful_hiring_declared_at, onboarding_completed_at, verification_state,
+           verification_requested_at, verification_reviewed_at, verification_reviewed_by,
+           verification_attested_at, verification_attestation_version
+         ) values ($1, 'private', $2, 'Mitte', true, now(), now(), 'verified',
+           now(), now(), $1, now(), 'v1')`,
+        [userId, `Scoped Employer ${stamp}`],
+      ),
+    );
+
+    async function setGrant(
+      role: "verifier" | "analyst" | "support",
+      active = true,
+    ) {
+      await withLocalPostgres((client) =>
+        client.query(
+          `insert into public.admin_roles (user_id, role, active) values ($1, $2, $3)
+           on conflict (user_id) do update set role = excluded.role, active = excluded.active`,
+          [userId, role, active],
+        ),
+      );
+    }
+
+    const nav = page.getByRole("navigation", { name: "Internal" });
+    const unavailable = page.getByRole("heading", { name: "Not available" });
+
+    await setGrant("support");
+    await page.goto(`/internal/employers/${userId}`);
+    await expect(nav.getByRole("link")).toHaveText(["Employers"]);
+    await expect(
+      page.getByRole("heading", { name: "Audit history" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /suspend|revoke/i }),
+    ).toHaveCount(0);
+    await page.goto("/internal/verification");
+    await expect(unavailable).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back to queue" })).toHaveCount(
+      0,
+    );
+
+    await setGrant("verifier");
+    await page.goto("/internal/verification");
+    await expect(nav.getByRole("link")).toHaveText(["Verification"]);
+    await expect(unavailable).toHaveCount(0);
+    await page.goto(`/internal/employers/${userId}`);
+    await expect(unavailable).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Back to employers" }),
+    ).toHaveCount(0);
+
+    await setGrant("analyst");
+    await page.goto("/internal/metrics");
+    await expect(nav.getByRole("link")).toHaveText(["M5 metrics"]);
+    await expect(page.getByText("Confirmed hires")).toBeVisible();
+
+    await setGrant("analyst", false);
+    await page.reload();
+    await expect(unavailable).toBeVisible();
+    await expect(nav).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Back to queue" })).toHaveCount(
+      0,
+    );
   });
 });

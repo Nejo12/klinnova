@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const rpc = vi.hoisted(() => vi.fn());
-const requireActiveOperator = vi.hoisted(() => vi.fn());
+const requireInternalPermission = vi.hoisted(() => vi.fn());
 const revalidatePath = vi.hoisted(() => vi.fn());
 const redirect = vi.hoisted(() =>
   vi.fn((path: string) => {
@@ -16,8 +16,8 @@ vi.mock("@/lib/supabase/server", () => ({
   createServerSupabaseClient: vi.fn(async () => ({ rpc })),
 }));
 
-vi.mock("@/lib/internal/verification/operator-gate", () => ({
-  requireActiveOperator,
+vi.mock("@/lib/internal/access", () => ({
+  requireInternalPermission,
 }));
 
 import {
@@ -38,10 +38,10 @@ function form(data: Record<string, string>): FormData {
 describe("approveVerificationAction", () => {
   beforeEach(() => {
     rpc.mockReset();
-    requireActiveOperator.mockReset();
+    requireInternalPermission.mockReset();
     revalidatePath.mockClear();
     redirect.mockClear();
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: { rpc },
       userId: "op-1",
@@ -55,7 +55,7 @@ describe("approveVerificationAction", () => {
     );
 
     expect(state.error).toBeTruthy();
-    expect(requireActiveOperator).not.toHaveBeenCalled();
+    expect(requireInternalPermission).not.toHaveBeenCalled();
     expect(rpc).not.toHaveBeenCalled();
   });
 
@@ -70,7 +70,7 @@ describe("approveVerificationAction", () => {
   });
 
   it("denies a non-operator without exposing why", async () => {
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: false,
       reason: "not_operator",
     });
@@ -85,7 +85,7 @@ describe("approveVerificationAction", () => {
   });
 
   it("denies an unauthenticated caller", async () => {
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: false,
       reason: "unauthenticated",
     });
@@ -112,6 +112,10 @@ describe("approveVerificationAction", () => {
       ),
     ).rejects.toThrow("REDIRECT:/internal/verification");
 
+    expect(requireInternalPermission).toHaveBeenCalledWith(
+      expect.anything(),
+      "review_verification",
+    );
     expect(rpc).toHaveBeenCalledWith("approve_employer_verification", {
       p_employer_profile_id: employerProfileId,
     });
@@ -163,10 +167,10 @@ describe("approveVerificationAction", () => {
 describe("rejectVerificationAction", () => {
   beforeEach(() => {
     rpc.mockReset();
-    requireActiveOperator.mockReset();
+    requireInternalPermission.mockReset();
     revalidatePath.mockClear();
     redirect.mockClear();
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: { rpc },
       userId: "op-1",
@@ -234,6 +238,10 @@ describe("rejectVerificationAction", () => {
       ),
     ).rejects.toThrow("REDIRECT:/internal/verification");
 
+    expect(requireInternalPermission).toHaveBeenCalledWith(
+      expect.anything(),
+      "review_verification",
+    );
     expect(rpc).toHaveBeenCalledWith("reject_employer_verification", {
       p_employer_profile_id: employerProfileId,
       p_reason: "Profile needs review",
@@ -241,7 +249,7 @@ describe("rejectVerificationAction", () => {
   });
 
   it("denies a non-operator without exposing why", async () => {
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: false,
       reason: "not_operator",
     });

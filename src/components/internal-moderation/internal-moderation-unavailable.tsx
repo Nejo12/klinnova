@@ -9,16 +9,22 @@ import { INTERNAL_UNAVAILABLE } from "@/lib/internal/verification/messages";
  * cases are intentionally not distinguished from each other in the
  * rendered message — no existence oracle.
  */
-export function InternalModerationUnavailable() {
+export function InternalModerationUnavailable({
+  canReturnToEmployers = false,
+}: {
+  canReturnToEmployers?: boolean;
+}) {
   return (
     <main className={styles.page}>
       <h1 className={styles.heading}>Not available</h1>
       <p className={styles.lead}>{INTERNAL_UNAVAILABLE}</p>
-      <p>
-        <Link className={styles.linkButton} href="/internal/employers">
-          Back to employers
-        </Link>
-      </p>
+      {canReturnToEmployers ? (
+        <p>
+          <Link className={styles.linkButton} href="/internal/employers">
+            Back to employers
+          </Link>
+        </p>
+      ) : null}
     </main>
   );
 }
