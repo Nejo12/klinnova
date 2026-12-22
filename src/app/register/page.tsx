@@ -31,50 +31,48 @@ export default async function RegisterPage() {
   }
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} ${styles.registrationPage}`}>
       <Link className={styles.brand} href="/">
         Klinnova
       </Link>
-      <h1 className={styles.heading}>
-        <LocalizedText message="page.register.heading" />
-      </h1>
-      <p className={styles.lead}>
-        <LocalizedText message="page.register.lead" />
-      </p>
-      <section
-        className={styles.guide}
-        aria-labelledby="register-guide-heading"
-      >
-        <h2 className={styles.guideHeading} id="register-guide-heading">
-          <LocalizedText message="page.register.guideHeading" />
-        </h2>
-        <p className={styles.guideText}>
-          <LocalizedText message="page.register.guideIntro" />
-        </p>
-        <ol className={styles.guideList}>
-          {ONBOARDING_GROUP_MESSAGES.map((message) => (
-            <li key={message}>
-              <LocalizedText message={message} />
-            </li>
-          ))}
-        </ol>
-        <p className={styles.guideText}>
-          <LocalizedText message="page.register.guideSave" />
-        </p>
-        <p className={styles.guideText}>
-          <LocalizedText message="page.register.guideOutcome" />
-        </p>
-        <Link className={styles.link} href="/jobs">
-          <LocalizedText message="page.register.guideBrowse" />
-        </Link>
-      </section>
-      <RegisterForm />
-      <p className={styles.footer}>
-        <LocalizedText message="page.register.already" />{" "}
-        <Link className={styles.link} href="/login">
-          <LocalizedText message="auth.signIn" />
-        </Link>
-      </p>
+      <div className={styles.registrationLayout}>
+        <div className={styles.registrationMain}>
+          <RegisterForm candidatePage />
+          <p className={styles.footer}>
+            <LocalizedText message="page.register.already" />{" "}
+            <Link className={styles.link} href="/login">
+              <LocalizedText message="auth.signIn" />
+            </Link>
+          </p>
+        </div>
+        <section
+          className={styles.guide}
+          aria-labelledby="register-guide-heading"
+        >
+          <h2 className={styles.guideHeading} id="register-guide-heading">
+            <LocalizedText message="page.register.guideHeading" />
+          </h2>
+          <p className={styles.guideText}>
+            <LocalizedText message="page.register.guideIntro" />
+          </p>
+          <ol className={styles.guideList}>
+            {ONBOARDING_GROUP_MESSAGES.map((message) => (
+              <li key={message}>
+                <LocalizedText message={message} />
+              </li>
+            ))}
+          </ol>
+          <p className={styles.guideText}>
+            <LocalizedText message="page.register.guideSave" />
+          </p>
+          <p className={styles.guideText}>
+            <LocalizedText message="page.register.guideOutcome" />
+          </p>
+          <Link className={styles.link} href="/jobs">
+            <LocalizedText message="page.register.guideBrowse" />
+          </Link>
+        </section>
+      </div>
       <PublicFooter />
     </main>
   );

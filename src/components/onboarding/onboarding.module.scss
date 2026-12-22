@@ -11,6 +11,8 @@
 }
 
 .reviewPage {
+  width: 100%;
+  margin-inline: auto;
   max-width: 56rem;
 }
 
@@ -50,6 +52,9 @@
 }
 
 .progressBar {
+  --nova-color-bg-subtle: var(--color-border-default);
+  --nova-color-action-primary: var(--color-action-primary);
+  --nova-radius-pill: var(--radius-pill);
   width: 100%;
 }
 
@@ -240,7 +245,7 @@
   background-color: var(--color-bg-surface);
 }
 
-@media (min-width: $breakpoint-sm) {
+@media (min-width: $breakpoint-md) {
   .languageRow {
     grid-template-columns: 1fr 1fr auto;
     align-items: end;
@@ -487,5 +492,69 @@
     flex: 1 1 100%;
     justify-content: center;
     text-align: center;
+  }
+}
+
+.workspace,
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.workspace .progressLabel {
+  margin: 0;
+}
+
+.workspace .fieldset,
+.workspace .input,
+.workspace .select {
+  min-width: 0;
+}
+
+@media (min-width: $breakpoint-md) {
+  .page {
+    max-width: 48rem;
+    padding-inline: var(--layout-gutter-tablet);
+  }
+
+  .progressList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .page {
+    max-width: var(--layout-content-max);
+    padding-inline: var(--layout-gutter-desktop);
+    gap: var(--space-12);
+  }
+
+  .workspace {
+    grid-template-columns: minmax(18rem, 21rem) minmax(
+        0,
+        var(--layout-reading-max)
+      );
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .progressList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .questions {
+    gap: var(--space-6);
+  }
+}
+
+@media (min-width: $breakpoint-lg) and (min-height: 48rem) {
+  .workspace .progress {
+    position: sticky;
+    top: var(--space-6);
   }
 }

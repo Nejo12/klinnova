@@ -577,6 +577,9 @@ const englishMessages = {
   "page.login.newHere": "New here?",
   "page.login.createAccount": "Create an account",
   "page.register.heading": "Create your account",
+  "page.register.checkInbox": "Check your inbox",
+  "page.register.checkInboxHelp":
+    "Check your email for a confirmation link to continue. If you can’t find it, check your spam folder.",
   "page.register.lead":
     "Start with an email and a name we can use to address you. You will confirm your email before continuing.",
   "page.register.guideHeading": "What happens next",
@@ -1421,6 +1424,9 @@ const germanMessages: Partial<Record<MessageKey, string>> = {
   "page.login.newHere": "Neu hier?",
   "page.login.createAccount": "Konto erstellen",
   "page.register.heading": "Erstelle dein Konto",
+  "page.register.checkInbox": "Prüfe deinen Posteingang",
+  "page.register.checkInboxHelp":
+    "Öffne den Bestätigungslink in deiner E-Mail, um fortzufahren. Schau auch im Spam-Ordner nach.",
   "page.register.lead":
     "Starte mit einer E-Mail-Adresse und einem Namen, mit dem wir dich ansprechen können. Bevor es weitergeht, bestätigst du deine E-Mail-Adresse.",
   "page.register.guideHeading": "So geht es weiter",
