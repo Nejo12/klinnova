@@ -6,6 +6,7 @@ import { LocalizedText } from "@/components/i18n/localized-text";
 import { SessionSecurity } from "@/components/auth/session-security";
 import { loadCandidateDisplayName } from "@/lib/auth/load-candidate-display-name";
 import { loadAccountCapabilities } from "@/lib/employer/load-capabilities";
+import { loadCandidateCompletionStatus } from "@/lib/onboarding/candidate-completion-status";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 import styles from "../page.module.scss";
@@ -26,9 +27,10 @@ export default async function CandidateAccountPage() {
     redirect("/login?next=/candidate/account");
   }
 
-  const [capabilities, displayName] = await Promise.all([
+  const [capabilities, displayName, completion] = await Promise.all([
     loadAccountCapabilities(supabase),
     loadCandidateDisplayName(supabase),
+    loadCandidateCompletionStatus(supabase),
   ]);
   const showEmployerNav = capabilities?.hasEmployerProfile === true;
 
@@ -37,6 +39,7 @@ export default async function CandidateAccountPage() {
       <CandidateAppHeader
         current="account"
         showEmployerNav={showEmployerNav}
+        showNotifications={completion.status === "complete"}
         displayName={displayName}
       />
 

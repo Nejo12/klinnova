@@ -13,6 +13,8 @@ type CandidateAppHeaderProps = {
   current?: CandidateNavDestination;
   unreadNotificationsCount?: number;
   showEmployerNav: boolean;
+  /** Hide the Notifications utility until candidate onboarding is complete. */
+  showNotifications?: boolean;
   /** The candidate matches page uses a plain "/" brand link in its failure state, before a session is confirmed. */
   brandHref?: string;
   displayName?: string | null;
@@ -27,6 +29,7 @@ export function CandidateAppHeader({
   current,
   unreadNotificationsCount,
   showEmployerNav,
+  showNotifications = true,
   brandHref = "/candidate",
   displayName = null,
 }: CandidateAppHeaderProps) {
@@ -37,7 +40,7 @@ export function CandidateAppHeader({
       </Link>
       <div className={styles.headerActions}>
         <CandidateNav current={current} />
-        {brandHref !== "/" ? (
+        {brandHref !== "/" && showNotifications ? (
           <CandidateNotificationUtility
             unreadCount={unreadNotificationsCount}
           />

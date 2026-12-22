@@ -50,7 +50,10 @@ export default function Loading() {
   const { t } = useLocale();
   return (
     <main className={styles.page}>
-      <CandidateApplicationsPageHeader showEmployerNav={false} />
+      <CandidateApplicationsPageHeader
+        showEmployerNav={false}
+        showNotifications={false}
+      />
       <div className={styles.headingCluster}>
         <h1 className={styles.heading}>
           {t("candidate.applications.heading")}

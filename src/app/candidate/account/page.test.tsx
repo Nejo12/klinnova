@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const getUser = vi.hoisted(() => vi.fn());
 const loadAccountCapabilities = vi.hoisted(() => vi.fn());
+const loadCandidateCompletionStatus = vi.hoisted(() => vi.fn());
 const redirect = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/supabase/server", () => ({
@@ -13,6 +14,9 @@ vi.mock("@/lib/supabase/server", () => ({
 vi.mock("@/lib/employer/load-capabilities", () => ({
   loadAccountCapabilities,
 }));
+vi.mock("@/lib/onboarding/candidate-completion-status", () => ({
+  loadCandidateCompletionStatus,
+}));
 vi.mock("next/navigation", () => ({ redirect, usePathname: () => null }));
 
 import CandidateAccountPage from "@/app/candidate/account/page";
@@ -21,12 +25,14 @@ describe("CandidateAccountPage (M5.1 Unit B)", () => {
   beforeEach(() => {
     getUser.mockReset();
     loadAccountCapabilities.mockReset();
+    loadCandidateCompletionStatus.mockReset();
     redirect.mockReset();
     getUser.mockResolvedValue({ data: { user: { id: "cand-1" } } });
     loadAccountCapabilities.mockResolvedValue({
       hasCandidateProfile: true,
       hasEmployerProfile: false,
     });
+    loadCandidateCompletionStatus.mockResolvedValue({ status: "complete" });
   });
 
   it("redirects unauthenticated visitors to login", async () => {
@@ -60,6 +66,25 @@ describe("CandidateAccountPage (M5.1 Unit B)", () => {
     expect(
       screen.queryByRole("checkbox", { name: /permanently delete/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it("hides Notifications while candidate onboarding is incomplete", async () => {
+    loadCandidateCompletionStatus.mockResolvedValue({ status: "incomplete" });
+
+    render(await CandidateAccountPage());
+
+    expect(
+      screen.queryByRole("link", { name: "Notifications" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows Notifications after candidate onboarding is complete", async () => {
+    render(await CandidateAccountPage());
+
+    expect(screen.getByRole("link", { name: "Notifications" })).toHaveAttribute(
+      "href",
+      "/candidate/notifications",
+    );
   });
 
   it("marks Account as the current nav destination", async () => {

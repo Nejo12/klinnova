@@ -38,6 +38,9 @@ describe("candidate applications Loading", () => {
       "href",
       "/candidate/account",
     );
+    expect(
+      screen.queryByRole("link", { name: "Notifications" }),
+    ).not.toBeInTheDocument();
   });
 
   it("renders one skeleton card per list item, matching the card count", () => {

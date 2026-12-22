@@ -56,6 +56,9 @@ describe("candidate matches Loading", () => {
       "/candidate/account",
     );
     expect(screen.queryByRole("link", { name: "Employer" })).toBeNull();
+    expect(
+      screen.queryByRole("link", { name: "Notifications" }),
+    ).not.toBeInTheDocument();
   });
 
   it("renders one skeleton card per list item, matching the card count", () => {

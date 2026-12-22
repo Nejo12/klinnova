@@ -43,4 +43,19 @@ describe("CandidateAppHeader (M5.1 Unit B)", () => {
       "/",
     );
   });
+
+  it("hides Notifications until candidate onboarding is complete", () => {
+    render(
+      <CandidateAppHeader
+        current="profile"
+        showEmployerNav={false}
+        showNotifications={false}
+      />,
+    );
+
+    expect(
+      screen.queryByRole("link", { name: "Notifications" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Profile" })).toBeInTheDocument();
+  });
 });

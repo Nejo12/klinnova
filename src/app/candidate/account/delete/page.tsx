@@ -7,6 +7,7 @@ import {
 import { DeleteAccountPanel } from "@/components/account-deletion/delete-account-panel";
 import { CandidateAppHeader } from "@/components/candidate-nav/candidate-app-header";
 import { loadAccountCapabilities } from "@/lib/employer/load-capabilities";
+import { loadCandidateCompletionStatus } from "@/lib/onboarding/candidate-completion-status";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +26,10 @@ export default async function CandidateDeleteAccountPage() {
     redirect("/login?next=/candidate/account/delete");
   }
 
-  const capabilities = await loadAccountCapabilities(supabase);
+  const [capabilities, completion] = await Promise.all([
+    loadAccountCapabilities(supabase),
+    loadCandidateCompletionStatus(supabase),
+  ]);
   const dualCapability =
     capabilities?.hasCandidateProfile === true &&
     capabilities.hasEmployerProfile === true;
@@ -33,7 +37,11 @@ export default async function CandidateDeleteAccountPage() {
 
   return (
     <>
-      <CandidateAppHeader current="account" showEmployerNav={showEmployerNav} />
+      <CandidateAppHeader
+        current="account"
+        showEmployerNav={showEmployerNav}
+        showNotifications={completion.status === "complete"}
+      />
       <DeleteAccountPanel
         dualCapability={dualCapability}
         confirmAction={confirmCandidateAccountDeletionAction}
