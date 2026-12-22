@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const getUser = vi.hoisted(() => vi.fn());
 const loadAccountCapabilities = vi.hoisted(() => vi.fn());
+const loadCandidateCompletionStatus = vi.hoisted(() => vi.fn());
 const redirect = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/supabase/server", () => ({
@@ -12,6 +13,9 @@ vi.mock("@/lib/supabase/server", () => ({
 }));
 vi.mock("@/lib/employer/load-capabilities", () => ({
   loadAccountCapabilities,
+}));
+vi.mock("@/lib/onboarding/candidate-completion-status", () => ({
+  loadCandidateCompletionStatus,
 }));
 vi.mock("next/navigation", () => ({ redirect, usePathname: () => null }));
 vi.mock("@/app/candidate/account/delete/actions", () => ({
@@ -25,12 +29,14 @@ describe("CandidateDeleteAccountPage (M5.1 Unit B)", () => {
   beforeEach(() => {
     getUser.mockReset();
     loadAccountCapabilities.mockReset();
+    loadCandidateCompletionStatus.mockReset();
     redirect.mockReset();
     getUser.mockResolvedValue({ data: { user: { id: "cand-1" } } });
     loadAccountCapabilities.mockResolvedValue({
       hasCandidateProfile: true,
       hasEmployerProfile: false,
     });
+    loadCandidateCompletionStatus.mockResolvedValue({ status: "complete" });
   });
 
   it("redirects unauthenticated visitors to login", async () => {
@@ -41,6 +47,16 @@ describe("CandidateDeleteAccountPage (M5.1 Unit B)", () => {
     expect(redirect).toHaveBeenCalledWith(
       "/login?next=/candidate/account/delete",
     );
+  });
+
+  it("hides Notifications while candidate onboarding is incomplete", async () => {
+    loadCandidateCompletionStatus.mockResolvedValue({ status: "incomplete" });
+
+    render(await CandidateDeleteAccountPage());
+
+    expect(
+      screen.queryByRole("link", { name: "Notifications" }),
+    ).not.toBeInTheDocument();
   });
 
   it("renders the coherent candidate nav above the shared, unmodified delete panel — reachable, not auto-triggered", async () => {
