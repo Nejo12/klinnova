@@ -272,3 +272,31 @@ test.describe("employer navigation IA (Unit I / I2)", () => {
     }
   });
 });
+
+test("employer registration places the form before the guide and beside it on desktop", async ({
+  page,
+}) => {
+  await page.goto("/employer/register");
+  const form = page
+    .locator("main form")
+    .filter({ has: page.locator('input[name="next"]') });
+  const guide = page.locator(
+    'section[aria-labelledby="employer-register-guide-heading"]',
+  );
+  await expect(form.locator('input[name="next"]')).toHaveValue(
+    "/employer/onboarding",
+  );
+  for (const width of [320, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const fields = await form.boundingBox();
+    const instructions = await guide.boundingBox();
+    if (!fields || !instructions)
+      throw new Error("Missing employer registration content");
+    if (width >= 1024) {
+      expect(fields.x + fields.width).toBeLessThanOrEqual(instructions.x);
+      expect(fields.y + fields.height).toBeLessThan(900);
+    } else {
+      expect(fields.y + fields.height).toBeLessThanOrEqual(instructions.y);
+    }
+  }
+});

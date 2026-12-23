@@ -5,10 +5,10 @@
   flex-direction: column;
   gap: var(--space-6);
   width: 100%;
-  max-width: 76rem;
+  max-width: var(--layout-content-max);
   min-height: 70vh;
   margin: 0 auto;
-  padding: var(--space-5) var(--layout-gutter-mobile) var(--space-10);
+  padding: var(--space-8) var(--layout-gutter-mobile) var(--space-10);
 }
 
 .hero {
