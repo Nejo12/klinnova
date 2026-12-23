@@ -174,3 +174,56 @@
     padding: var(--space-12) var(--layout-gutter-tablet);
   }
 }
+
+.registrationLayout,
+.registrationMain,
+.confirmation {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.registrationLayout {
+  gap: var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.registrationMain .input {
+  min-width: 0;
+}
+
+.confirmation {
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-top: var(--border-width-default) solid var(--color-border-default);
+}
+
+.guideList li + li {
+  margin-top: var(--space-1);
+}
+
+.guideList li::marker {
+  color: var(--color-text-link);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: $breakpoint-lg) {
+  .registrationPage {
+    max-width: 70rem;
+    padding-inline: var(--layout-gutter-desktop);
+    gap: var(--space-8);
+  }
+
+  .registrationLayout {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 30rem);
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--space-16);
+  }
+
+  .registrationLayout .guide {
+    padding: var(--space-6);
+  }
+}

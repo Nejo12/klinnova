@@ -58,11 +58,7 @@ export default async function CandidateOnboardingPage({
   const showEmployerNav = capabilities?.hasEmployerProfile === true;
 
   return (
-    <main
-      className={`${styles.page} ${
-        current === "review" ? styles.reviewPage : ""
-      }`}
-    >
+    <main className={styles.page}>
       <CandidateAppHeader
         current="profile"
         showEmployerNav={showEmployerNav}
@@ -70,49 +66,50 @@ export default async function CandidateOnboardingPage({
         displayName={displayName}
       />
 
-      {current === "review" ? null : (
-        <OnboardingProgressNav progress={progress} current={current} />
-      )}
-
       {current === "review" ? (
-        <OnboardingReview
-          onboardingCompleted={onboardingCompleted}
-          progress={progress}
-          profile={profile}
-          languages={languages}
-        />
+        <div className={styles.reviewPage}>
+          <OnboardingReview
+            onboardingCompleted={onboardingCompleted}
+            progress={progress}
+            profile={profile}
+            languages={languages}
+          />
+        </div>
       ) : (
-        <>
-          <OnboardingGroupIntro group={current} />
-          {current === "languages" ? (
-            <LanguagesGroupForm
-              germanComfort={profile.germanComfort}
-              languages={languages}
-            />
-          ) : null}
-          {current === "work_authorisation" ? (
-            <WorkAuthorisationGroupForm
-              workAuthorisationDeclared={profile.workAuthorisationDeclared}
-            />
-          ) : null}
-          {current === "location" ? (
-            <LocationGroupForm
-              travelRadiusMinutes={profile.travelRadiusMinutes}
-            />
-          ) : null}
-          {current === "categories" ? (
-            <CategoriesGroupForm jobCategories={profile.jobCategories} />
-          ) : null}
-          {current === "availability" ? (
-            <AvailabilityGroupForm availableFrom={profile.availableFrom} />
-          ) : null}
-          {current === "employment" ? (
-            <EmploymentGroupForm
-              employmentTypes={profile.employmentTypes}
-              shiftPreferences={profile.shiftPreferences}
-            />
-          ) : null}
-        </>
+        <div className={styles.workspace}>
+          <OnboardingProgressNav progress={progress} current={current} />
+          <div className={styles.questions}>
+            <OnboardingGroupIntro group={current} />
+            {current === "languages" ? (
+              <LanguagesGroupForm
+                germanComfort={profile.germanComfort}
+                languages={languages}
+              />
+            ) : null}
+            {current === "work_authorisation" ? (
+              <WorkAuthorisationGroupForm
+                workAuthorisationDeclared={profile.workAuthorisationDeclared}
+              />
+            ) : null}
+            {current === "location" ? (
+              <LocationGroupForm
+                travelRadiusMinutes={profile.travelRadiusMinutes}
+              />
+            ) : null}
+            {current === "categories" ? (
+              <CategoriesGroupForm jobCategories={profile.jobCategories} />
+            ) : null}
+            {current === "availability" ? (
+              <AvailabilityGroupForm availableFrom={profile.availableFrom} />
+            ) : null}
+            {current === "employment" ? (
+              <EmploymentGroupForm
+                employmentTypes={profile.employmentTypes}
+                shiftPreferences={profile.shiftPreferences}
+              />
+            ) : null}
+          </div>
+        </div>
       )}
     </main>
   );
