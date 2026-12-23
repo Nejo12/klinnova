@@ -31,7 +31,7 @@ export function CandidateHomeProgress({
             : "candidate.home.incompleteLead",
         )}
       </p>
-      <section className={styles.section}>
+      <section className={`${styles.section} ${styles.homeProgress}`}>
         <div className={styles.progress}>
           <p className={styles.progressCaption}>
             {completeCount} {locale === "de" ? "von" : "of"} {totalGroups}{" "}

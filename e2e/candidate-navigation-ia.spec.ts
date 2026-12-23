@@ -300,6 +300,20 @@ test.describe("candidate navigation and account IA (M5.1 Unit B)", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await registerAndCompleteCandidateOnboarding(page, stamp);
 
+    const brand = page
+      .getByRole("main")
+      .getByRole("link", { name: "Klinnova", exact: true });
+    const notifications = page.getByRole("link", { name: /^Notifications/ });
+    await expect(notifications).toBeVisible();
+    const brandBox = await brand.boundingBox();
+    const notificationBox = await notifications.boundingBox();
+    if (!brandBox || !notificationBox)
+      throw new Error("Missing candidate header controls");
+    expect(brandBox.y + brandBox.height).toBeGreaterThan(notificationBox.y);
+    expect(notificationBox.y + notificationBox.height).toBeGreaterThan(
+      brandBox.y,
+    );
+
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
