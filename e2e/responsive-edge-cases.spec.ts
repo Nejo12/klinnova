@@ -161,3 +161,60 @@ test("all six employer application columns fit at the desktop breakpoint", async
     ).toBe(true);
   }
 });
+
+test("employer navigation shares the desktop row and clears utilities on tablets", async ({
+  page,
+}) => {
+  await fixture(
+    page,
+    1024,
+    [
+      "employer-vacancies/employer-vacancies",
+      "employer-vacancies/employer-vacancy-page-header",
+    ],
+    `
+    <main class="page"><div class="header">
+      <div class="topRow"><a class="brand">Klinnova</a><div class="utilities">
+        <a class="notificationLink">Benachrichtigungen</a><button>Arbeitgeber</button><button>Abmelden</button>
+      </div></div>
+      <nav class="primaryNav"><ul class="appNav">
+        <li><a class="appNavLink">Start</a></li><li><a class="appNavLink">Stellen</a></li>
+        <li><a class="appNavLink">Bewerbungen <span class="navBadge">99</span></a></li>
+        <li><a class="appNavLink">Verifizierung</a></li>
+      </ul></nav>
+    </div></main>`,
+  );
+  for (const width of [480, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const result = await page.evaluate(() => {
+      const nav = document.querySelector("nav")!.getBoundingClientRect();
+      const utilities = document
+        .querySelector(".utilities")!
+        .getBoundingClientRect();
+      const header = document.querySelector(".header")!.getBoundingClientRect();
+      return {
+        sameRow: nav.top < utilities.bottom && nav.bottom > utilities.top,
+        inside: nav.left >= header.left && nav.right <= header.right,
+      };
+    });
+    expect(result.inside).toBe(true);
+    expect(result.sameRow).toBe(width >= 1024);
+  }
+});
+
+test("employer onboarding keeps a readable form under the wide header", async ({
+  page,
+}) => {
+  await fixture(
+    page,
+    1440,
+    ["employer-onboarding/employer-onboarding"],
+    `
+    <main class="page"><div class="header"><a>Klinnova</a><div class="headerActions"><button>Arbeitgeber</button><button>Abmelden</button></div></div>
+    <form class="form"><label>Organisationsname<input class="input"></label></form></main>`,
+  );
+  const header = await page.locator(".header").boundingBox();
+  const form = await page.locator("form").boundingBox();
+  expect(header?.width).toBe(1136);
+  expect(form?.width).toBe(576);
+});

@@ -533,6 +533,10 @@
 }
 
 @media (min-width: $breakpoint-sm) {
+  .page {
+    padding-inline: var(--layout-gutter-desktop);
+  }
+
   .filterForm {
     grid-template-columns: minmax(12rem, 18rem) auto;
     align-items: end;
@@ -540,10 +544,6 @@
 }
 
 @media (min-width: $breakpoint-lg) {
-  .page {
-    padding: var(--space-10) var(--layout-gutter-desktop);
-  }
-
   .listItem {
     // Candidate, vacancy, facts, timestamp, status and review action.
     grid-template-columns:
