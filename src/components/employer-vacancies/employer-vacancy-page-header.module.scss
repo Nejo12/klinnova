@@ -75,19 +75,14 @@
     width: 100%;
     padding-bottom: var(--space-2);
     border-bottom: var(--border-width-default) solid var(--color-border-default);
-    overflow-x: clip;
   }
 
   .appNav {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     width: 100%;
     gap: var(--space-1);
     justify-content: space-between;
-  }
-
-  .appNav > li {
-    min-width: 0;
   }
 
   .appNav > li > a {
@@ -96,7 +91,8 @@
     justify-content: center;
     text-align: center;
     font-size: var(--font-size-xs);
-    white-space: nowrap;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .utilities {
@@ -105,6 +101,17 @@
     min-width: 0;
     justify-content: flex-end;
     gap: var(--space-1);
+  }
+
+  @media (max-width: 24rem) {
+    .primaryNav .appNav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .appNav > li > a {
+      width: 100%;
+    }
   }
 
   .desktopHomeLabel {
