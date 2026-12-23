@@ -10,6 +10,8 @@ import { loadAccountCapabilities } from "@/lib/employer/load-capabilities";
 import { loadCandidateCompletionStatus } from "@/lib/onboarding/candidate-completion-status";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
+import styles from "../../page.module.scss";
+
 export const dynamic = "force-dynamic";
 
 export const metadata = {
@@ -37,11 +39,13 @@ export default async function CandidateDeleteAccountPage() {
 
   return (
     <>
-      <CandidateAppHeader
-        current="account"
-        showEmployerNav={showEmployerNav}
-        showNotifications={completion.status === "complete"}
-      />
+      <div className={styles.standaloneHeader}>
+        <CandidateAppHeader
+          current="account"
+          showEmployerNav={showEmployerNav}
+          showNotifications={completion.status === "complete"}
+        />
+      </div>
       <DeleteAccountPanel
         dualCapability={dualCapability}
         confirmAction={confirmCandidateAccountDeletionAction}

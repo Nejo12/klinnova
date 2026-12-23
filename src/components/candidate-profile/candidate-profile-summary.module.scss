@@ -191,7 +191,7 @@
   gap: var(--space-4);
 }
 
-@media (min-width: $breakpoint-sm) {
+@media (min-width: $breakpoint-md) {
   .identity {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }

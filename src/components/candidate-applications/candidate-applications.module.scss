@@ -1,12 +1,8 @@
+@use "../../styles/candidate-layout" as layout;
 @use "../../styles/breakpoints" as *;
 
 .page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  max-width: var(--layout-reading-max);
-  margin: 0 auto;
-  padding: var(--space-8) var(--layout-gutter-mobile);
+  @include layout.page(100%);
 }
 
 .headingCluster {
@@ -59,9 +55,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  @include layout.inventory;
 }
 
 .card {
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -175,7 +173,7 @@
 .cardActions {
   display: flex;
   justify-content: flex-end;
-  margin-top: var(--space-1);
+  margin-top: auto;
 }
 
 .detailLink,
@@ -258,10 +256,6 @@
 }
 
 @media (min-width: $breakpoint-md) {
-  .page {
-    padding: var(--space-12) var(--layout-gutter-tablet);
-  }
-
   .heading {
     font-size: var(--font-size-4xl);
     line-height: var(--line-height-4xl);
@@ -269,11 +263,5 @@
 
   .card {
     padding: var(--space-6);
-  }
-}
-
-@media (min-width: $breakpoint-lg) {
-  .page {
-    padding-inline: var(--layout-gutter-desktop);
   }
 }

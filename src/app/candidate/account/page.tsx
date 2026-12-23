@@ -50,43 +50,48 @@ export default async function CandidateAccountPage() {
         <LocalizedText message="candidate.account.lead" />
       </p>
 
-      <section
-        className={styles.section}
-        aria-labelledby="account-export-heading"
-      >
-        <h2 className={styles.heading} id="account-export-heading">
-          <LocalizedText message="candidate.account.yourData" />
-        </h2>
-        <p className={styles.note}>
-          <LocalizedText message="candidate.account.exportLead" />
-        </p>
-        <p>
-          {/* Plain anchor, not next/link: this is a real file download from
+      <div className={styles.accountActions}>
+        <section
+          className={styles.section}
+          aria-labelledby="account-export-heading"
+        >
+          <h2 className={styles.heading} id="account-export-heading">
+            <LocalizedText message="candidate.account.yourData" />
+          </h2>
+          <p className={styles.note}>
+            <LocalizedText message="candidate.account.exportLead" />
+          </p>
+          <p>
+            {/* Plain anchor, not next/link: this is a real file download from
               a Route Handler, not a client-side page transition. The
               server's Content-Disposition header is the authoritative
               download mechanism, not this element. */}
-          <a className={styles.secondaryLink} href="/candidate/account/export">
-            <LocalizedText message="candidate.account.exportAction" />
-          </a>
-        </p>
-      </section>
+            <a
+              className={styles.secondaryLink}
+              href="/candidate/account/export"
+            >
+              <LocalizedText message="candidate.account.exportAction" />
+            </a>
+          </p>
+        </section>
 
-      <section
-        className={styles.section}
-        aria-labelledby="account-delete-heading"
-      >
-        <h2 className={styles.heading} id="account-delete-heading">
-          <LocalizedText message="candidate.account.deleteSection" />
-        </h2>
-        <p>
-          <Link
-            className={styles.secondaryLink}
-            href="/candidate/account/delete"
-          >
-            <LocalizedText message="candidate.account.deleteHeading" />
-          </Link>
-        </p>
-      </section>
+        <section
+          className={styles.section}
+          aria-labelledby="account-delete-heading"
+        >
+          <h2 className={styles.heading} id="account-delete-heading">
+            <LocalizedText message="candidate.account.deleteSection" />
+          </h2>
+          <p>
+            <Link
+              className={styles.secondaryLink}
+              href="/candidate/account/delete"
+            >
+              <LocalizedText message="candidate.account.deleteHeading" />
+            </Link>
+          </p>
+        </section>
+      </div>
 
       <p>
         <Link
