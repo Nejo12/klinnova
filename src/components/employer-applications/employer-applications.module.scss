@@ -437,6 +437,7 @@
 }
 
 .listItem {
+  overflow-wrap: anywhere;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
@@ -544,17 +545,12 @@
   }
 
   .listItem {
+    // Candidate, vacancy, facts, timestamp, status and review action.
     grid-template-columns:
-      minmax(10rem, 1fr) minmax(10rem, 1fr) minmax(18rem, 2fr)
-      minmax(11rem, 1fr) auto;
+      minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr)
+      10rem auto auto;
     align-items: center;
-    column-gap: var(--space-6);
-  }
-
-  .section[data-priority="quiet"] .listItem {
-    grid-template-columns:
-      minmax(10rem, 1fr) minmax(10rem, 1fr) minmax(14rem, 1.5fr)
-      minmax(7rem, auto) auto;
+    column-gap: var(--space-4);
   }
 
   .statusBadge {
