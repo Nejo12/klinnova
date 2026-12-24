@@ -27,9 +27,14 @@ function verificationLabel(
 
 export function EmployerList({ rows }: EmployerListProps) {
   return (
-    <div className={styles.tableWrapper}>
+    <div
+      className={styles.tableWrapper}
+      role="region"
+      aria-labelledby="employer-list-caption"
+      tabIndex={0}
+    >
       <table className={styles.table}>
-        <caption className={styles.srOnly}>
+        <caption id="employer-list-caption" className={styles.srOnly}>
           Employers, most recently created first
         </caption>
         <thead>

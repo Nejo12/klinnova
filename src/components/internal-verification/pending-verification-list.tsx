@@ -12,9 +12,17 @@ export function PendingVerificationList({
   rows,
 }: PendingVerificationListProps) {
   return (
-    <div className={styles.tableWrapper}>
+    <div
+      className={styles.tableWrapper}
+      role="region"
+      aria-labelledby="pending-verification-list-caption"
+      tabIndex={0}
+    >
       <table className={styles.table}>
-        <caption className={styles.srOnly}>
+        <caption
+          id="pending-verification-list-caption"
+          className={styles.srOnly}
+        >
           Pending employer verification requests, oldest first
         </caption>
         <thead>
