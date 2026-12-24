@@ -1,16 +1,17 @@
 @use "../../styles/breakpoints" as *;
 
 .page {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  max-width: var(--layout-reading-max);
+  max-width: var(--layout-content-max);
   margin: 0 auto;
   padding: var(--space-8) var(--layout-gutter-mobile);
 }
 
 .footer {
-  max-width: var(--layout-reading-max);
+  max-width: var(--layout-content-max);
   margin: 0 auto;
   padding: 0 var(--layout-gutter-mobile) var(--space-8);
 }
@@ -95,6 +96,34 @@
   color: var(--color-text-primary);
 }
 
+.page > section {
+  max-width: var(--layout-reading-max);
+}
+
+.details,
+.facts,
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.facts {
+  padding: var(--space-5);
+  background-color: var(--color-bg-surface);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.body {
+  max-width: var(--layout-reading-max);
+}
+
+.body p {
+  margin: 0;
+}
+
 .section {
   display: flex;
   flex-direction: column;
@@ -118,7 +147,7 @@
 
 .metaRow {
   display: grid;
-  grid-template-columns: minmax(7rem, 9rem) 1fr;
+  grid-template-columns: minmax(7rem, 10.5rem) minmax(0, 1fr);
   gap: var(--space-2) var(--space-3);
   margin: 0;
 }
@@ -205,7 +234,18 @@
   white-space: nowrap;
 }
 
+@media (max-width: $breakpoint-sm) {
+  .metaRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+}
+
 @media (min-width: $breakpoint-md) {
+  .footer {
+    padding-inline: var(--layout-gutter-tablet);
+  }
+
   .page {
     gap: var(--space-6);
     padding: var(--space-12) var(--layout-gutter-tablet);
@@ -218,7 +258,14 @@
 }
 
 @media (min-width: $breakpoint-lg) {
-  .page {
+  .details {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: var(--space-10);
+  }
+
+  .page,
+  .footer {
     padding-inline: var(--layout-gutter-desktop);
   }
 }

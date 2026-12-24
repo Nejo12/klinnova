@@ -37,9 +37,14 @@ export function EmployerVacancyList({
   }
 
   return (
-    <div className={styles.tableWrapper}>
+    <div
+      className={styles.tableWrapper}
+      role="region"
+      aria-labelledby="employer-vacancy-list-caption"
+      tabIndex={0}
+    >
       <table className={styles.table}>
-        <caption className={styles.srOnly}>
+        <caption id="employer-vacancy-list-caption" className={styles.srOnly}>
           This employer&apos;s vacancies, most recently created first
         </caption>
         <thead>
