@@ -49,6 +49,7 @@ export default async function CandidatePage() {
     <main className={styles.page}>
       <CandidateAppHeader
         showEmployerNav={showEmployerNav}
+        showNotifications={profile.onboardingCompletedAt !== null}
         displayName={displayName}
       />
       <CandidateWelcome displayName={displayName} />

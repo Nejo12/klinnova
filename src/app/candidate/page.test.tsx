@@ -77,6 +77,19 @@ describe("CandidatePage", () => {
     );
   });
 
+  it("hides Notifications while candidate onboarding is incomplete", async () => {
+    loadCandidateOnboarding.mockResolvedValue({
+      ok: true,
+      data: incompleteData,
+    });
+
+    render(await CandidatePage());
+
+    expect(
+      screen.queryByRole("link", { name: "Notifications" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("renders incomplete progress and preserves the Continue destination", async () => {
     loadCandidateOnboarding.mockResolvedValue({
       ok: true,

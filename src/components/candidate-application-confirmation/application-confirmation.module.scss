@@ -1,12 +1,8 @@
+@use "../../styles/candidate-layout" as layout;
 @use "../../styles/breakpoints" as *;
 
 .page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  max-width: var(--layout-reading-max);
-  margin: 0 auto;
-  padding: var(--space-8) var(--layout-gutter-mobile);
+  @include layout.page();
 }
 
 .hero {
@@ -338,19 +334,8 @@
 }
 
 @media (min-width: $breakpoint-md) {
-  .page {
-    gap: var(--space-6);
-    padding: var(--space-12) var(--layout-gutter-tablet);
-  }
-
   .heading {
     font-size: var(--font-size-4xl);
     line-height: var(--line-height-4xl);
-  }
-}
-
-@media (min-width: $breakpoint-lg) {
-  .page {
-    padding-inline: var(--layout-gutter-desktop);
   }
 }

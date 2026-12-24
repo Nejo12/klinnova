@@ -1,9 +1,10 @@
 .root {
   position: fixed;
   right: var(--space-8);
-  bottom: calc(
+  --panel-offset: calc(
     var(--space-8) + var(--interface-preferences-bottom-clearance, 0px)
   );
+  bottom: var(--panel-offset);
   z-index: var(--z-dropdown);
 }
 
@@ -64,6 +65,12 @@
   bottom: calc(100% + var(--space-3));
   box-sizing: border-box;
   width: min(21.75rem, calc(100vw - 2rem));
+  // The containing block is the trigger. Reserve its height and both gaps.
+  max-height: calc(
+    100dvh - var(--panel-offset) - 100% - var(--space-3) - var(--space-4)
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1.375rem var(--space-6);
   border: var(--border-width-default) solid var(--color-border-default);
   border-radius: var(--radius-lg);
@@ -242,7 +249,7 @@
 @media (max-width: 30rem) {
   .root {
     right: var(--space-4);
-    bottom: calc(
+    --panel-offset: calc(
       var(--space-4) + env(safe-area-inset-bottom, 0px) +
         var(--interface-preferences-bottom-clearance, 0px)
     );

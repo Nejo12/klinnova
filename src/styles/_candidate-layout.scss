@@ -1,0 +1,38 @@
+@use "breakpoints" as *;
+
+@mixin frame {
+  width: 100%;
+  max-width: var(--layout-content-max);
+  margin-inline: auto;
+  padding: var(--space-8) var(--layout-gutter-mobile);
+
+  @media (min-width: $breakpoint-md) {
+    padding: var(--space-12) var(--layout-gutter-tablet);
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    padding-inline: var(--layout-gutter-desktop);
+  }
+}
+
+@mixin page($measure: var(--layout-reading-max)) {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, $measure) 1fr;
+  row-gap: var(--space-6);
+  overflow-wrap: anywhere;
+  @include frame;
+
+  // Keep the default weaker than the header's full-width placement.
+  :where(&) > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+@mixin inventory {
+  @media (min-width: $breakpoint-lg) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}

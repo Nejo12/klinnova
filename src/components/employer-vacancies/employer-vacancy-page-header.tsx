@@ -31,7 +31,7 @@ export function EmployerVacancyPageHeader({
 }: EmployerVacancyPageHeaderProps) {
   const { locale, t } = useLocale();
   return (
-    <div className={`${styles.header} ${responsiveStyles.header}`}>
+    <div className={responsiveStyles.header}>
       <div className={responsiveStyles.topRow}>
         <Link className={styles.brand} href="/">
           Klinnova

@@ -460,7 +460,7 @@
   background-color: var(--color-bg-surface);
 }
 
-@media (min-width: $breakpoint-sm) {
+@media (min-width: $breakpoint-md) {
   .languageRow {
     grid-template-columns: 1fr 1fr auto;
     align-items: end;

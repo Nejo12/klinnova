@@ -29,44 +29,48 @@ export default async function EmployerRegisterPage() {
   }
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} ${styles.registrationPage}`}>
       <Link className={styles.brand} href="/">
         Klinnova
       </Link>
-      <h1 className={styles.heading}>
-        <LocalizedText message="page.employerRegister.heading" />
-      </h1>
-      <p className={styles.lead}>
-        <LocalizedText message="page.employerRegister.lead" />
-      </p>
-      <section
-        className={styles.guide}
-        aria-labelledby="employer-register-guide-heading"
-      >
-        <h2
-          className={styles.guideHeading}
-          id="employer-register-guide-heading"
+      <div className={styles.registrationLayout}>
+        <div className={styles.registrationMain}>
+          <h1 className={styles.heading}>
+            <LocalizedText message="page.employerRegister.heading" />
+          </h1>
+          <p className={styles.lead}>
+            <LocalizedText message="page.employerRegister.lead" />
+          </p>
+          <RegisterForm nextPath={EMPLOYER_NEXT} />
+          <p className={styles.footer}>
+            <LocalizedText message="page.register.already" />{" "}
+            <Link
+              className={styles.link}
+              href={`/login?next=${encodeURIComponent(EMPLOYER_NEXT)}`}
+            >
+              <LocalizedText message="auth.signIn" />
+            </Link>
+          </p>
+        </div>
+        <section
+          className={styles.guide}
+          aria-labelledby="employer-register-guide-heading"
         >
-          <LocalizedText message="page.employerRegister.guideHeading" />
-        </h2>
-        <ol className={styles.guideList}>
-          {EMPLOYER_GUIDE_STEPS.map((message) => (
-            <li key={message}>
-              <LocalizedText message={message} />
-            </li>
-          ))}
-        </ol>
-      </section>
-      <RegisterForm nextPath={EMPLOYER_NEXT} />
-      <p className={styles.footer}>
-        <LocalizedText message="page.register.already" />{" "}
-        <Link
-          className={styles.link}
-          href={`/login?next=${encodeURIComponent(EMPLOYER_NEXT)}`}
-        >
-          <LocalizedText message="auth.signIn" />
-        </Link>
-      </p>
+          <h2
+            className={styles.guideHeading}
+            id="employer-register-guide-heading"
+          >
+            <LocalizedText message="page.employerRegister.guideHeading" />
+          </h2>
+          <ol className={styles.guideList}>
+            {EMPLOYER_GUIDE_STEPS.map((message) => (
+              <li key={message}>
+                <LocalizedText message={message} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
       <PublicFooter />
     </main>
   );

@@ -2,6 +2,7 @@ import { CandidateAppHeader } from "@/components/candidate-nav/candidate-app-hea
 
 type CandidateApplicationsPageHeaderProps = {
   showEmployerNav: boolean;
+  showNotifications?: boolean;
   displayName?: string | null;
 };
 
@@ -12,12 +13,14 @@ type CandidateApplicationsPageHeaderProps = {
  */
 export function CandidateApplicationsPageHeader({
   showEmployerNav,
+  showNotifications = true,
   displayName = null,
 }: CandidateApplicationsPageHeaderProps) {
   return (
     <CandidateAppHeader
       current="applications"
       showEmployerNav={showEmployerNav}
+      showNotifications={showNotifications}
       displayName={displayName}
     />
   );

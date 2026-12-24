@@ -90,144 +90,164 @@ export function PublicJobDetailPage(props: PublicJobDetailPageProps) {
           {vacancy.companyName !== null ? ` · ${vacancy.companyName}` : ""}
         </p>
 
-        <section
-          className={styles.section}
-          aria-labelledby="public-job-details-heading"
-        >
-          <h2 className={styles.sectionHeading} id="public-job-details-heading">
-            {t("publicJobs.details")}
-          </h2>
-          <dl className={styles.meta}>
-            <div className={styles.metaRow}>
-              <dt className={styles.metaLabel}>{t("publicJobs.category")}</dt>
-              <dd className={styles.metaValue}>
-                {jobCategoryLabel(vacancy.jobCategory, locale)}
-              </dd>
-            </div>
-            {vacancy.publicLocality !== null ? (
-              <div className={styles.metaRow}>
-                <dt className={styles.metaLabel}>{t("publicJobs.location")}</dt>
-                <dd className={styles.metaValue}>
-                  {vacancy.publicLocality}, Berlin
-                </dd>
-              </div>
-            ) : null}
-            {vacancy.workplaceType !== null ? (
-              <div className={styles.metaRow}>
-                <dt className={styles.metaLabel}>
-                  {t("publicJobs.workplace")}
-                </dt>
-                <dd className={styles.metaValue}>
-                  {workplaceTypeLabel(vacancy.workplaceType, locale)}
-                </dd>
-              </div>
-            ) : null}
-            {vacancy.workFrequency !== null ? (
-              <div className={styles.metaRow}>
-                <dt className={styles.metaLabel}>
-                  {t("publicJobs.frequency")}
-                </dt>
-                <dd className={styles.metaValue}>
-                  {workFrequencyLabel(vacancy.workFrequency, locale)}
-                </dd>
-              </div>
-            ) : null}
-            {vacancy.cvRequired !== null ? (
-              <div className={styles.metaRow}>
-                <dt className={styles.metaLabel}>{t("publicJobs.cv")}</dt>
-                <dd className={styles.metaValue}>
-                  {t(
-                    vacancy.cvRequired
-                      ? "publicJobs.cvRequired"
-                      : "publicJobs.cvNotRequired",
-                  )}
-                </dd>
-              </div>
-            ) : null}
-            {vacancy.interviewEnglishOk !== null ? (
-              <div className={styles.metaRow}>
-                <dt className={styles.metaLabel}>
-                  {t("publicJobs.interview")}
-                </dt>
-                <dd className={styles.metaValue}>
-                  {t(
-                    vacancy.interviewEnglishOk
-                      ? "publicJobs.interviewEnglish"
-                      : "publicJobs.interviewGerman",
-                  )}
-                </dd>
-              </div>
-            ) : null}
-            {closingDate !== null ? (
-              <div className={styles.metaRow}>
-                <dt className={styles.metaLabel}>{t("publicJobs.closes")}</dt>
-                <dd className={styles.metaValue}>{closingDate}</dd>
-              </div>
-            ) : null}
-          </dl>
-        </section>
-
-        {languages.length > 0 ? (
-          <section
-            className={styles.section}
-            aria-labelledby="public-job-languages-heading"
-          >
-            <h2
-              className={styles.sectionHeading}
-              id="public-job-languages-heading"
+        <div className={styles.details}>
+          <div className={styles.facts}>
+            <section
+              className={styles.section}
+              aria-labelledby="public-job-details-heading"
             >
-              {t("publicJobs.additionalLanguages")}
-            </h2>
-            <ul className={styles.languageList}>
-              {languages.map((language) => (
-                <li key={language.languageCode} className={styles.languageItem}>
-                  {languageLabel(language.languageCode, locale)} —{" "}
-                  {languageProficiencyLabel(language.minProficiency, locale)}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+              <h2
+                className={styles.sectionHeading}
+                id="public-job-details-heading"
+              >
+                {t("publicJobs.details")}
+              </h2>
+              <dl className={styles.meta}>
+                <div className={styles.metaRow}>
+                  <dt className={styles.metaLabel}>
+                    {t("publicJobs.category")}
+                  </dt>
+                  <dd className={styles.metaValue}>
+                    {jobCategoryLabel(vacancy.jobCategory, locale)}
+                  </dd>
+                </div>
+                {vacancy.publicLocality !== null ? (
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaLabel}>
+                      {t("publicJobs.location")}
+                    </dt>
+                    <dd className={styles.metaValue}>
+                      {vacancy.publicLocality}, Berlin
+                    </dd>
+                  </div>
+                ) : null}
+                {vacancy.workplaceType !== null ? (
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaLabel}>
+                      {t("publicJobs.workplace")}
+                    </dt>
+                    <dd className={styles.metaValue}>
+                      {workplaceTypeLabel(vacancy.workplaceType, locale)}
+                    </dd>
+                  </div>
+                ) : null}
+                {vacancy.workFrequency !== null ? (
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaLabel}>
+                      {t("publicJobs.frequency")}
+                    </dt>
+                    <dd className={styles.metaValue}>
+                      {workFrequencyLabel(vacancy.workFrequency, locale)}
+                    </dd>
+                  </div>
+                ) : null}
+                {vacancy.cvRequired !== null ? (
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaLabel}>{t("publicJobs.cv")}</dt>
+                    <dd className={styles.metaValue}>
+                      {t(
+                        vacancy.cvRequired
+                          ? "publicJobs.cvRequired"
+                          : "publicJobs.cvNotRequired",
+                      )}
+                    </dd>
+                  </div>
+                ) : null}
+                {vacancy.interviewEnglishOk !== null ? (
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaLabel}>
+                      {t("publicJobs.interview")}
+                    </dt>
+                    <dd className={styles.metaValue}>
+                      {t(
+                        vacancy.interviewEnglishOk
+                          ? "publicJobs.interviewEnglish"
+                          : "publicJobs.interviewGerman",
+                      )}
+                    </dd>
+                  </div>
+                ) : null}
+                {closingDate !== null ? (
+                  <div className={styles.metaRow}>
+                    <dt className={styles.metaLabel}>
+                      {t("publicJobs.closes")}
+                    </dt>
+                    <dd className={styles.metaValue}>{closingDate}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            </section>
 
-        {paragraphs.length > 0 ? (
-          <section
-            className={styles.section}
-            aria-labelledby="public-job-description-heading"
-          >
-            <h2
-              className={styles.sectionHeading}
-              id="public-job-description-heading"
-            >
-              {t("publicJobs.about")}
-            </h2>
-            {paragraphs.map((paragraph, index) => (
-              <p key={index} className={styles.descriptionParagraph}>
-                {paragraph}
+            {languages.length > 0 ? (
+              <section
+                className={styles.section}
+                aria-labelledby="public-job-languages-heading"
+              >
+                <h2
+                  className={styles.sectionHeading}
+                  id="public-job-languages-heading"
+                >
+                  {t("publicJobs.additionalLanguages")}
+                </h2>
+                <ul className={styles.languageList}>
+                  {languages.map((language) => (
+                    <li
+                      key={language.languageCode}
+                      className={styles.languageItem}
+                    >
+                      {languageLabel(language.languageCode, locale)} —{" "}
+                      {languageProficiencyLabel(
+                        language.minProficiency,
+                        locale,
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </div>
+          <div className={styles.body}>
+            {paragraphs.length > 0 ? (
+              <section
+                className={styles.section}
+                aria-labelledby="public-job-description-heading"
+              >
+                <h2
+                  className={styles.sectionHeading}
+                  id="public-job-description-heading"
+                >
+                  {t("publicJobs.about")}
+                </h2>
+                {paragraphs.map((paragraph, index) => (
+                  <p key={index} className={styles.descriptionParagraph}>
+                    {paragraph}
+                  </p>
+                ))}
+              </section>
+            ) : null}
+
+            {externalHref !== null ? (
+              <p>
+                <a
+                  className={styles.externalLink}
+                  href={externalHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t("publicJobs.employerWebsite")}
+                  <span className={styles.srOnly}>
+                    {` (${t("publicJobs.newTab")})`}
+                  </span>
+                </a>
               </p>
-            ))}
-          </section>
-        ) : null}
+            ) : null}
 
-        {externalHref !== null ? (
-          <p>
-            <a
-              className={styles.externalLink}
-              href={externalHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t("publicJobs.employerWebsite")}
-              <span className={styles.srOnly}>
-                {` (${t("publicJobs.newTab")})`}
-              </span>
-            </a>
-          </p>
-        ) : null}
-
-        <ApplicationEntryNotice
-          vacancyId={vacancy.vacancyId}
-          authenticated={authenticated}
-        />
+            <ApplicationEntryNotice
+              vacancyId={vacancy.vacancyId}
+              authenticated={authenticated}
+            />
+          </div>
+        </div>
       </main>
       <footer className={styles.footer}>
         <PublicFooter />

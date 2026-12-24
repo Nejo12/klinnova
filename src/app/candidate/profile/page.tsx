@@ -34,6 +34,7 @@ export default async function CandidateProfilePage() {
       <CandidateAppHeader
         current="profile"
         showEmployerNav={showEmployerNav}
+        showNotifications={profile.onboardingCompletedAt !== null}
         displayName={displayName}
       />
       <CandidateProfileSummary

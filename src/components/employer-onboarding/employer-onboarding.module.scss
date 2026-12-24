@@ -1,17 +1,26 @@
 @use "../../styles/breakpoints" as *;
 
 .page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  max-width: 36rem;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 36rem) 1fr;
+  align-content: start;
+  row-gap: var(--space-6);
+  max-width: var(--layout-content-max);
+  overflow-wrap: anywhere;
   margin: 0 auto;
   padding: var(--space-8) var(--layout-gutter-mobile);
   min-height: 70vh;
 }
 
-.header {
+.page > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.page > .header {
+  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
@@ -207,6 +216,10 @@
 }
 
 @media (min-width: $breakpoint-sm) {
+  .page {
+    padding-inline: var(--layout-gutter-desktop);
+  }
+
   .languageRow {
     grid-template-columns: 1fr 1fr auto;
     align-items: end;
