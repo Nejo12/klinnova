@@ -44,7 +44,11 @@ export default async function InternalEmployerDetailPage({
     if (loaded.reason === "unauthenticated") {
       redirect(`/login?next=/internal/employers/${employerProfileId}`);
     }
-    return <InternalModerationUnavailable />;
+    return (
+      <InternalModerationUnavailable
+        canReturnToEmployers={loaded.reason === "unavailable"}
+      />
+    );
   }
 
   return (
@@ -55,6 +59,7 @@ export default async function InternalEmployerDetailPage({
 
       <EmployerModerationDetail
         employer={loaded.employer}
+        canWriteModeration={loaded.canWriteModeration}
         vacancies={loaded.vacancies}
         vacancyPage={vacancyPage.page}
         vacancyLimit={vacancyPage.limit}

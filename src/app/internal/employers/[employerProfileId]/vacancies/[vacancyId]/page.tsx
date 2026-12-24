@@ -40,14 +40,21 @@ export default async function InternalVacancyDetailPage({
         `/login?next=/internal/employers/${employerProfileId}/vacancies/${vacancyId}`,
       );
     }
-    return <InternalModerationUnavailable />;
+    return (
+      <InternalModerationUnavailable
+        canReturnToEmployers={loaded.reason === "unavailable"}
+      />
+    );
   }
 
   return (
     <main className={styles.page}>
       <h1 className={styles.heading}>{loaded.vacancy.title}</h1>
 
-      <VacancyModerationDetail vacancy={loaded.vacancy} />
+      <VacancyModerationDetail
+        vacancy={loaded.vacancy}
+        canWriteModeration={loaded.canWriteModeration}
+      />
 
       <p>
         <Link

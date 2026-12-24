@@ -3,7 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { m5FounderMetricsSchema } from "@/lib/internal/metrics/schemas";
-import { requireActiveOperator } from "@/lib/internal/verification/operator-gate";
+import { requireInternalPermission } from "@/lib/internal/access";
 import type { Database } from "@/types/database";
 
 export type LoadM5MetricsResult =
@@ -13,7 +13,7 @@ export type LoadM5MetricsResult =
 export async function loadM5FounderMetrics(
   supabase: SupabaseClient<Database>,
 ): Promise<LoadM5MetricsResult> {
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "read_metrics");
   if (!gate.ok) {
     return gate;
   }

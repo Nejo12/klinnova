@@ -17,7 +17,7 @@ import {
   restoreVacancyFormSchema,
   restoreVacancyRpcResultSchema,
 } from "@/lib/internal/moderation/schemas";
-import { requireActiveOperator } from "@/lib/internal/verification/operator-gate";
+import { requireInternalPermission } from "@/lib/internal/access";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export type VacancyModerationActionState = {
@@ -77,7 +77,7 @@ export async function moderateVacancyAction(
   }
 
   const supabase = await createServerSupabaseClient();
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "write_moderation");
   if (!gate.ok) {
     return { error: MODERATION_UNAUTHENTICATED, message: null };
   }
@@ -129,7 +129,7 @@ export async function restoreVacancyAction(
   }
 
   const supabase = await createServerSupabaseClient();
-  const gate = await requireActiveOperator(supabase);
+  const gate = await requireInternalPermission(supabase, "write_moderation");
   if (!gate.ok) {
     return { error: MODERATION_UNAUTHENTICATED, message: null };
   }

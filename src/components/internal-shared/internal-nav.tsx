@@ -4,53 +4,58 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import styles from "@/components/internal-verification/internal-verification.module.scss";
+import type { InternalPermission } from "@/lib/internal/access";
 
-/**
- * Minimal in-page nav shared by every /internal/* route — not a general
- * admin dashboard, the existing operator surfaces (verification queue,
- * employer moderation, and aggregate M5 metrics). Existing verification routes are unchanged.
- */
-export function InternalNav() {
+const destinations = [
+  {
+    href: "/internal/verification",
+    label: "Verification",
+    permission: "review_verification",
+  },
+  {
+    href: "/internal/employers",
+    label: "Employers",
+    permission: "read_moderation",
+  },
+  {
+    href: "/internal/metrics",
+    label: "M5 metrics",
+    permission: "read_metrics",
+  },
+] as const satisfies readonly {
+  href: string;
+  label: string;
+  permission: InternalPermission;
+}[];
+
+export function InternalNav({
+  permissions,
+}: {
+  permissions: readonly InternalPermission[];
+}) {
   const pathname = usePathname();
-  const onVerification = pathname.startsWith("/internal/verification");
-  const onEmployers = pathname.startsWith("/internal/employers");
-  const onMetrics = pathname.startsWith("/internal/metrics");
 
   return (
     <nav className={styles.nav} aria-label="Internal">
-      <Link
-        className={
-          onVerification
-            ? `${styles.navLink} ${styles.navLinkActive}`
-            : styles.navLink
-        }
-        href="/internal/verification"
-        aria-current={onVerification ? "page" : undefined}
-      >
-        Verification
-      </Link>
-      <Link
-        className={
-          onEmployers
-            ? `${styles.navLink} ${styles.navLinkActive}`
-            : styles.navLink
-        }
-        href="/internal/employers"
-        aria-current={onEmployers ? "page" : undefined}
-      >
-        Employers
-      </Link>
-      <Link
-        className={
-          onMetrics
-            ? `${styles.navLink} ${styles.navLinkActive}`
-            : styles.navLink
-        }
-        href="/internal/metrics"
-        aria-current={onMetrics ? "page" : undefined}
-      >
-        M5 metrics
-      </Link>
+      {destinations
+        .filter(({ permission }) => permissions.includes(permission))
+        .map(({ href, label }) => {
+          const current = pathname === href || pathname.startsWith(`${href}/`);
+          return (
+            <Link
+              key={href}
+              className={
+                current
+                  ? `${styles.navLink} ${styles.navLinkActive}`
+                  : styles.navLink
+              }
+              href={href}
+              aria-current={current ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          );
+        })}
     </nav>
   );
 }

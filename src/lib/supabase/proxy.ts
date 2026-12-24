@@ -34,9 +34,8 @@ function isProtectedAppPath(pathname: string): boolean {
 
 /**
  * Refresh Auth cookies and protect candidate/employer/internal authenticated
- * areas. Session/authentication gating only — operator membership for
- * `/internal/*` is checked separately, server-side, via
- * `is_current_user_verification_operator()`.
+ * areas. Session/authentication gating only — scoped permissions for
+ * `/internal/*` are checked separately by the server and database.
  * Uses verified claims (`getClaims`), not `getSession()`, for access decisions.
  * Performs no database writes and never uses a service-role client.
  */

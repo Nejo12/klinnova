@@ -39,6 +39,27 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_roles: {
+        Row: {
+          active: boolean
+          created_at: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       application_outcome_events: {
         Row: {
           application_id: string
@@ -1129,6 +1150,7 @@ export type Database = {
         }[]
       }
       fill_employer_vacancy: { Args: { p_vacancy_id: string }; Returns: Json }
+      get_current_admin_permissions: { Args: never; Returns: string[] }
       get_current_employer_application: {
         Args: { p_application_id: string }
         Returns: Json

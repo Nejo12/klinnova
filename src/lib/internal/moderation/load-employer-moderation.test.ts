@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const requireActiveOperator = vi.hoisted(() => vi.fn());
+const requireInternalPermission = vi.hoisted(() => vi.fn());
 
-vi.mock("@/lib/internal/verification/operator-gate", () => ({
-  requireActiveOperator,
+vi.mock("@/lib/internal/access", () => ({
+  requireInternalPermission,
 }));
 
 import { loadEmployerModeration } from "@/lib/internal/moderation/load-employer-moderation";
@@ -46,11 +46,11 @@ function makeGatedClient(responses: {
 
 describe("loadEmployerModeration", () => {
   beforeEach(() => {
-    requireActiveOperator.mockReset();
+    requireInternalPermission.mockReset();
   });
 
   it("propagates gate denial without calling any RPC", async () => {
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: false,
       reason: "not_operator",
     });
@@ -69,9 +69,10 @@ describe("loadEmployerModeration", () => {
       status: { data: null, error: null },
       vacancies: { data: [], error: null },
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
+      permissions: ["read_moderation"],
       userId: "op-1",
     });
 
@@ -89,9 +90,10 @@ describe("loadEmployerModeration", () => {
       status: { data: { status: "forbidden" }, error: null },
       vacancies: { data: [], error: null },
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
+      permissions: ["read_moderation"],
       userId: "op-1",
     });
 
@@ -109,9 +111,10 @@ describe("loadEmployerModeration", () => {
       status: { data: { status: "unavailable" }, error: null },
       vacancies: { data: [], error: null },
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
+      permissions: ["read_moderation"],
       userId: "op-1",
     });
 
@@ -141,9 +144,10 @@ describe("loadEmployerModeration", () => {
         error: null,
       },
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
+      permissions: ["read_moderation"],
       userId: "op-1",
     });
 
@@ -155,6 +159,7 @@ describe("loadEmployerModeration", () => {
 
     expect(result.ok).toBe(true);
     if (!result.ok) return;
+    expect(result.canWriteModeration).toBe(false);
     expect(result.employer.suspended).toBe(true);
     expect(result.employer.suspendedReason).toBe("Fraudulent postings");
     expect(result.employer.auditEvents).toHaveLength(1);
@@ -175,9 +180,10 @@ describe("loadEmployerModeration", () => {
       status: { data: readyStatus, error: null },
       vacancies: { data: [], error: null },
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
+      permissions: ["read_moderation"],
       userId: "op-1",
     });
 
@@ -198,9 +204,10 @@ describe("loadEmployerModeration", () => {
       status: { data: readyStatus, error: null },
       vacancies: { data: [], error: null },
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
+      permissions: ["read_moderation"],
       userId: "op-1",
     });
 

@@ -25,10 +25,12 @@ function publicationLabel(
 
 type VacancyModerationDetailProps = {
   vacancy: VacancyModerationDetailData;
+  canWriteModeration: boolean;
 };
 
 export function VacancyModerationDetail({
   vacancy,
+  canWriteModeration,
 }: VacancyModerationDetailProps) {
   const moderatedAt = formatTimestamp(vacancy.moderatedAt);
 
@@ -77,11 +79,13 @@ export function VacancyModerationDetail({
             </span>
           </p>
         )}
-        <VacancyModerationActions
-          employerProfileId={vacancy.employerProfileId}
-          vacancyId={vacancy.vacancyId}
-          moderated={vacancy.moderated}
-        />
+        {canWriteModeration ? (
+          <VacancyModerationActions
+            employerProfileId={vacancy.employerProfileId}
+            vacancyId={vacancy.vacancyId}
+            moderated={vacancy.moderated}
+          />
+        ) : null}
       </section>
 
       <section className={styles.panel} aria-labelledby="vacancy-audit">

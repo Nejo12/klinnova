@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const requireActiveOperator = vi.hoisted(() => vi.fn());
+const requireInternalPermission = vi.hoisted(() => vi.fn());
 
-vi.mock("@/lib/internal/verification/operator-gate", () => ({
-  requireActiveOperator,
+vi.mock("@/lib/internal/access", () => ({
+  requireInternalPermission,
 }));
 
 import { loadOperatorEmployers } from "@/lib/internal/moderation/load-employers";
@@ -27,11 +27,11 @@ const employerRow = {
 
 describe("loadOperatorEmployers", () => {
   beforeEach(() => {
-    requireActiveOperator.mockReset();
+    requireInternalPermission.mockReset();
   });
 
   it("propagates gate denial without calling the RPC", async () => {
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: false,
       reason: "not_operator",
     });
@@ -46,7 +46,7 @@ describe("loadOperatorEmployers", () => {
 
   it("calls the RPC with the exact bounded limit/offset", async () => {
     const client = makeGatedClient({ data: [employerRow], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -62,7 +62,7 @@ describe("loadOperatorEmployers", () => {
 
   it("maps a transport error to failed", async () => {
     const client = makeGatedClient({ data: null, error: { message: "boom" } });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -78,7 +78,7 @@ describe("loadOperatorEmployers", () => {
 
   it("maps a malformed RPC payload to failed", async () => {
     const client = makeGatedClient({ data: { not: "an array" }, error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -94,7 +94,7 @@ describe("loadOperatorEmployers", () => {
 
   it("returns camelCase rows, including the suspended flag", async () => {
     const client = makeGatedClient({ data: [employerRow], error: null });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
@@ -133,7 +133,7 @@ describe("loadOperatorEmployers", () => {
       ],
       error: null,
     });
-    requireActiveOperator.mockResolvedValue({
+    requireInternalPermission.mockResolvedValue({
       ok: true,
       supabase: client,
       userId: "op-1",
